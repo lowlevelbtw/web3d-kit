@@ -8,6 +8,10 @@
 
 [Мобильная версия](docs/media/studio-mobile.webp)
 
+**Выберите модель.** Откройте [локальную галерею](http://127.0.0.1:4173/web3d-starter/gallery/), смените цвет дисков купе или разберите часы на слои. Скачайте исходный GLB или откройте модель в Studio для настройки. [Описание шести примеров](docs/gallery.md).
+
+![Модель телефона Axis в галерее и кнопки смены ракурса](docs/media/gallery.webp)
+
 [Открыть демо](https://mkostoev10-hue.github.io/web3d-kit/) · [Пример с GLB](https://mkostoev10-hue.github.io/web3d-kit/example/) · [Примеры кода](docs/recipes.md)
 
 [English](README.md) · [Руководство разработчика](docs/guide.md) · [Как внести вклад](CONTRIBUTING.md)

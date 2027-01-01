@@ -44,6 +44,12 @@ Keep those binaries out of release archives.
 
 ## Studio exports
 
+The six model files and previews under `models/templates/` were created for
+Web3D Kit with the included `scripts/design-a.mjs` and `scripts/design-b.mjs`
+generators and their supporting modules. The original geometry, generated
+textures and screenshots use the project MIT license. No brand affiliation or
+endorsement is implied.
+
 Studio uses [fflate 0.8.3](https://github.com/101arrowz/fflate/blob/v0.8.3/LICENSE)
 from the Three.js examples to create ZIP archives. Copyright (c) 2026 Arjun Barrett.
 The MIT permission and disclaimer below apply to fflate as well as Three.js.

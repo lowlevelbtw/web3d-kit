@@ -2,7 +2,7 @@ import { validateGLB } from "./validate.mjs";
 
 // Only ship the files that the player needs. No code from the editor goes in the ZIP.
 export const PLAYER_FILES = Object.freeze({
-	"index.html": "studio/player/index.html",
+	"index.html": "studio/player/template.txt",
 	"player.css": "studio/player/player.css",
 	"player.mjs": "studio/player/player.mjs",
 	"README.md": "studio/player/README.md",

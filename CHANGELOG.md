@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 · Local build
+
+- Added [six product scenes](docs/gallery.md) including a layered watch, car paint and wheel finishes, architecture views, sneaker materials, a headphone turntable and a scroll-driven phone.
+- Added local GLB downloads, links into Studio and previews without WebGL. Rebuild the original meshes with `node scripts/design-a.mjs` and `node scripts/design-b.mjs`.
+
 ## 1.1.0 · Local build
 
 - Added a [GLB editor](docs/studio.md) with drag and drop, lighting and material controls, camera motion, mobile preview and a standalone ZIP export.

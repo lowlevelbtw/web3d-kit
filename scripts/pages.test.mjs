@@ -6,7 +6,7 @@ const html = '<meta name="robots" content="noindex">';
 test("local noindex and per-page canonical URLs", () => {
 	assert.equal(pageHTML(html, siteRoot(), ""), html);
 	const root = siteRoot("https://example.org/a$&b/");
-	for (const path of ["", "example/", "studio/"])
+	for (const path of ["", "example/", "studio/", "gallery/"])
 		assert.equal(
 			pageHTML(html, root, path),
 			`<link rel="canonical" href="https://example.org/a$&amp;b/${path}">`,

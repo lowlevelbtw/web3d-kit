@@ -93,7 +93,7 @@ async function decode(buffer) {
 	}
 }
 
-function prepare({ scene, scenes }) {
+function prepare({ scene, scenes, parser }) {
 	const box = new T.Box3().setFromObject(scene);
 	const center = box.getCenter(new T.Vector3());
 	const radius = box.getBoundingSphere(new T.Sphere()).radius;
@@ -154,8 +154,17 @@ function prepare({ scene, scenes }) {
 	});
 	if (!meshes.length)
 		throw new Error("Choose a GLB with a mesh in its default scene.");
-	const paintable = (mesh, material) =>
-		mesh.name.startsWith("Paint") || material.name === "Finish";
+	// GLTFLoader may replace the source mesh name with its node's name
+	// or create a parent group for a mesh with several primitives.
+	const paintable = (mesh, material) => {
+		const id = parser.associations.get(mesh)?.meshes;
+		return (
+			mesh.name.startsWith("Paint") ||
+			parser.json.meshes[id]?.name?.startsWith?.("Paint") ||
+			mesh.parent?.name.startsWith("Paint") ||
+			material.name === "Finish"
+		);
+	};
 	const paintAll = !meshes.some((mesh) =>
 		[mesh.material].flat().some((m) => paintable(mesh, m)),
 	);
@@ -164,7 +173,8 @@ function prepare({ scene, scenes }) {
 	const rims = new Map();
 	for (const mesh of meshes) {
 		function variant(material) {
-			const isRim = mesh.name.startsWith("Rim") || material.name === "Rim";
+			const isRim =
+				!paintAll && (mesh.name.startsWith("Rim") || material.name === "Rim");
 			if (!isRim && !paintAll && !paintable(mesh, material)) return material;
 			const list = isRim ? rims : variants;
 			if (!list.has(material)) list.set(material, material.clone());
@@ -223,7 +233,10 @@ function floorShadow() {
 	return shadow;
 }
 
-export function createViewer(canvas, { onChange, onError, onStats } = {}) {
+export function createViewer(
+	canvas,
+	{ onChange, onError, onStats, homeView } = {},
+) {
 	const gl = canvas.getContext("webgl2", { antialias: true });
 	if (!gl) throw new Error("WebGL 2 is required for this viewer.");
 	const renderer = new T.WebGLRenderer({
@@ -455,6 +468,7 @@ export function createViewer(canvas, { onChange, onError, onStats } = {}) {
 		"keydown",
 		(e) => {
 			if (e.ctrlKey || e.metaKey || e.altKey || !active) return;
+			const home = homeView?.() ?? DEFAULTS;
 			const { azimuth, elevation, zoom } = settings;
 			const changes = {
 				ArrowLeft: { azimuth: azimuth - 5 },
@@ -465,9 +479,9 @@ export function createViewer(canvas, { onChange, onError, onStats } = {}) {
 				"=": { zoom: zoom + 0.1 },
 				"-": { zoom: zoom - 0.1 },
 				Home: {
-					azimuth: DEFAULTS.azimuth,
-					elevation: DEFAULTS.elevation,
-					zoom: DEFAULTS.zoom,
+					azimuth: home.azimuth,
+					elevation: home.elevation,
+					zoom: home.zoom,
 					spin: false,
 				},
 			};

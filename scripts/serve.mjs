@@ -16,6 +16,7 @@ const types = {
 	".svg": "image/svg+xml",
 	".webp": "image/webp",
 	".md": "text/plain; charset=utf-8",
+	".txt": "text/plain; charset=utf-8",
 };
 const base = "/web3d-starter/";
 const port = Number(process.env.PORT || 4173);

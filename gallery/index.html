@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>3D template gallery | Web3D Starter</title>
+  <meta name="description" content="Try six interactive Three.js templates. Explore a watch assembly, choose a car finish or tour a house, then open a model in Studio.">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/"}}</script>
+  <script type="module" src="./gallery.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../mark.svg" width="29" height="29" alt="">Web3D Starter</a>
+    <span>Gallery</span>
+    <a class="demo" href="../">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+      Kino 35
+    </a>
+  </header>
+
+  <noscript>Enable JavaScript to explore the 3D templates. <a href="../">See the camera preview</a>.</noscript>
+
+  <main hidden>
+    <nav id="templates" aria-label="Choose a template"></nav>
+    <section class="scene" aria-labelledby="title">
+      <div class="stage">
+        <img id="poster" alt="">
+        <canvas tabindex="0" role="img" hidden aria-describedby="instructions"></canvas>
+        <div class="stage-tools">
+          <span id="hint">Drag to rotate</span>
+          <button id="reset" type="button" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>
+            Reset
+          </button>
+        </div>
+        <span id="status" role="status"></span>
+        <span id="instructions" hidden>Drag or use the arrow keys to rotate. Press plus or minus to zoom and Home to reset the camera.</span>
+      </div>
+
+      <div class="inspector">
+        <div>
+          <h1 id="title">Template gallery</h1>
+          <p id="description"></p>
+        </div>
+
+        <fieldset id="controls" disabled aria-label="Template controls">
+          <div data-panel="watch" hidden>
+            <label for="explode">Assembly <output for="explode" id="separation">0%</output></label>
+            <input id="explode" type="range" value="0" min="0" max="100">
+            <div class="scale" aria-hidden="true"><span>Assembled</span><span>Exploded</span></div>
+          </div>
+
+          <div data-panel="car" hidden>
+            <div class="label">Body paint <span id="paint"></span></div>
+            <fieldset class="swatches" aria-label="Body paint">
+              <button type="button" data-color="" aria-label="Original"></button>
+              <button type="button" data-color="#d63d1c" aria-label="Vermilion"></button>
+              <button type="button" data-color="#184d43" aria-label="Pine"></button>
+              <button type="button" data-color="#ebdfc9" aria-label="Ivory"></button>
+              <button type="button" data-color="#343640" aria-label="Graphite"></button>
+            </fieldset>
+            <div class="label">Wheels</div>
+            <fieldset class="choices" aria-label="Wheels">
+              <button type="button" data-rim="">Silver</button>
+              <button type="button" data-rim="#ce9a50">Gold</button>
+              <button type="button" data-rim="#303030">Carbon</button>
+            </fieldset>
+          </div>
+
+          <div data-panel="house" hidden>
+            <div class="label">Viewpoint</div>
+            <fieldset class="choices" aria-label="Viewpoint">
+              <button type="button" data-angle="0" data-elevation="5">Front</button>
+              <button type="button" data-angle="90" data-elevation="9">Side</button>
+              <button type="button" data-angle="-26" data-elevation="72">Aerial</button>
+            </fieldset>
+          </div>
+
+          <div data-panel="sneaker" hidden>
+            <div class="label">Upper finish</div>
+            <fieldset class="choices" aria-label="Upper finish">
+              <button type="button" data-material="original">Original</button>
+              <button type="button" data-material="matte">Matte</button>
+              <button type="button" data-material="chrome">Chrome</button>
+            </fieldset>
+          </div>
+
+          <div data-panel="headphones" hidden>
+            <label for="orbit">Orbit <output id="degrees" for="orbit"></output></label>
+            <input id="orbit" type="range" min="-180" max="180" value="0">
+            <button type="button" id="spin" class="motion" aria-pressed="false">Auto rotate</button>
+          </div>
+
+          <div data-panel="phone" hidden>
+            <div class="label">Face</div>
+            <fieldset class="choices" aria-label="Face">
+              <button type="button" data-angle="0" data-elevation="0">Screen</button>
+              <button type="button" data-angle="180" data-elevation="0">Back</button>
+            </fieldset>
+            <button type="button" id="scroll" class="motion" aria-pressed="false">Rotate on scroll</button>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <a id="edit" class="ts-button" href="../studio/">
+            Edit in Studio
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a id="download" href="../models/templates/watch.glb" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            Download GLB
+          </a>
+          <p>Original template · <a href="../LICENSE" download="LICENSE">MIT license</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

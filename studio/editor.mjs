@@ -118,12 +118,10 @@ function sync(values) {
 	}
 	if (values.spin === false) delete metrics.dataset.fps;
 	if ("scroll" in values) {
-		if (body.hasAttribute("data-scroll") !== values.scroll)
-			window.scrollTo(0, 0);
-		body.toggleAttribute("data-scroll", values.scroll);
-		byId("hint").textContent = values.scroll
-			? "Scroll to orbit"
-			: "Drag to orbit";
+		const touring = values.scroll && !reduced.matches;
+		if (body.hasAttribute("data-scroll") !== touring) window.scrollTo(0, 0);
+		body.toggleAttribute("data-scroll", touring);
+		byId("hint").textContent = touring ? "Scroll to orbit" : "Drag to orbit";
 	}
 }
 
@@ -266,12 +264,17 @@ async function start() {
 	initial = { ...DEFAULTS, ...template?.view };
 	sync(initial);
 	viewer = createViewer(canvas, {
+		homeView: () => initial,
 		onChange: sync,
 		onStats: ({ fps }) => {
 			if (byId("spin").checked && !reduced.matches)
 				metrics.dataset.fps = String(fps);
 		},
 		onError: (error) => notify(error.message, true),
+	});
+	reduced.addEventListener("change", () => {
+		delete metrics.dataset.fps;
+		sync(viewer.get());
 	});
 	await loadModel(null, template);
 	window.addEventListener("pagehide", (event) => {

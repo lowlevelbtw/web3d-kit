@@ -1,2 +1,84 @@
-// The Studio also works without optional gallery templates.
-export const templates = [];
+// The same presets drive the interactive gallery and the initial Studio view.
+export const templates = [
+	{
+		id: "watch",
+		title: "Meridian watch",
+		description: "Slide apart seven layers of a mechanical chronograph.",
+		accent: "#ae3809",
+		view: {
+			azimuth: 25,
+			elevation: 5,
+			zoom: 1,
+			background: "#e7ecf4",
+			color: "#ae3809",
+		},
+	},
+	{
+		id: "car",
+		title: "Flux coupe",
+		description: "Choose the paint and rim finishes independently.",
+		accent: "#1956cf",
+		view: {
+			azimuth: 49,
+			elevation: 10,
+			zoom: 1.21,
+			background: "#dee8f6",
+			color: "#1956cf",
+		},
+	},
+	{
+		id: "house",
+		title: "Terrace house",
+		description: "Move between the garden, entrance and pool terrace.",
+		accent: "#99552a",
+		view: {
+			azimuth: 29,
+			elevation: 18,
+			zoom: 1.16,
+			background: "#e9efef",
+			color: "#99552a",
+		},
+	},
+	{
+		id: "sneaker",
+		title: "Ridge sneaker",
+		description: "Compare matte and chrome finishes on a knitted upper.",
+		accent: "#44514c",
+		view: {
+			azimuth: -27,
+			elevation: 17,
+			zoom: 1.14,
+			background: "#e0eafa",
+			color: "#44514c",
+			metalness: 0.16,
+			roughness: 0.65,
+		},
+	},
+	{
+		id: "headphones",
+		title: "Phase headphones",
+		description: "Orbit the cushions and trace the curve of the headband.",
+		accent: "#cec9be",
+		view: {
+			azimuth: 46,
+			elevation: 14,
+			zoom: 1.07,
+			background: "#e9e8f5",
+			color: "#cec9be",
+			metalness: 0.69,
+		},
+	},
+	{
+		id: "phone",
+		title: "Axis phone",
+		description: "Orbit the titanium frame and examine the three lenses.",
+		accent: "#d6d1c6",
+		view: {
+			azimuth: 24,
+			elevation: 10,
+			zoom: 0.98,
+			background: "#dee7f2",
+			color: "#d6d1c6",
+		},
+	},
+];

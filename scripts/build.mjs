@@ -7,6 +7,7 @@ import {
 } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { templates } from "../studio/catalog.mjs";
 
 import { pageHTML, siteRoot } from "./pages.mjs";
 
@@ -40,10 +41,11 @@ for (const file of [
 	"studio/editor.mjs",
 	"studio/editor.css",
 	"studio/export.mjs",
-	"studio/player/index.html",
 	"studio/player/player.css",
 	"studio/player/player.mjs",
 	"studio/player/README.md",
+	"gallery/gallery.css",
+	"gallery/gallery.mjs",
 ])
 	copy(file);
 for (const file of ["three.core.js", "three.module.js"])
@@ -57,8 +59,13 @@ for (const file of [
 ])
 	copy(`node_modules/three/examples/jsm/${file}`, `vendor/${file}`);
 copy("node_modules/gsap/dist/gsap.min.js", "vendor/gsap.min.js");
+copy("studio/player/index.html", "studio/player/template.txt");
 
-for (const path of ["", "example/", "studio/"]) {
+for (const { id } of templates) {
+	copy(`models/templates/${id}.glb`);
+	copy(`models/templates/${id}.webp`);
+}
+for (const path of ["", "example/", "studio/", "gallery/"]) {
 	const file = `${path}index.html`;
 	const html = readFileSync(resolve(root, file), "utf8");
 	writeFileSync(resolve(site, file), pageHTML(html, url, path));

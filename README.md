@@ -8,6 +8,10 @@
 
 [Phone layout](docs/media/studio-mobile.webp)
 
+**Choose a starting model.** Open the [local gallery](http://127.0.0.1:4173/web3d-starter/gallery/), change the wheels on the coupe or separate the watch layers. Download the original GLB or take the preset into Studio for editing. [Explore the six templates](docs/gallery.md).
+
+![Gallery with the Axis phone and controls for the front and rear views](docs/media/gallery.webp)
+
 [Live demo](https://mkostoev10-hue.github.io/web3d-kit/) · [Minimal GLB viewer](https://mkostoev10-hue.github.io/web3d-kit/example/) · [Code examples](docs/recipes.md)
 
 [Русская версия](README.ru.md) · [Build your own scene](docs/guide.md) · [Contributing](CONTRIBUTING.md)

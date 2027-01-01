@@ -1,0 +1,26 @@
+{
+	"name": "create-web3d-kit",
+	"version": "1.3.0",
+	"description": "Create an interactive product site with Three.js, a local GLB editor and six product templates.",
+	"license": "MIT",
+	"engines": {
+		"node": ">=22"
+	},
+	"bin": {
+		"create-web3d-kit": "cli.mjs"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/mkostoev10-hue/web3d-kit.git",
+		"directory": "packages/create-web3d-kit"
+	},
+	"files": [
+		"cli.mjs",
+		"template.mjs",
+		"STARTER.md",
+		"dist/snapshot.json"
+	],
+	"scripts": {
+		"prepack": "node pack.mjs"
+	}
+}

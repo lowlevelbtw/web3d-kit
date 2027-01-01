@@ -1,0 +1,6 @@
+.next/
+generated/
+public/product/
+public/web3d-sample/
+next-env.d.ts
+*.tsbuildinfo

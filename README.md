@@ -38,6 +38,22 @@ npm run dev
 
 Open [Kino 35](http://127.0.0.1:4173/web3d-starter/) or the [minimal viewer](http://127.0.0.1:4173/web3d-starter/example/index.html). The server listens on loopback. After edits, run `npm run build` in a second terminal and refresh the page. There is no watch step.
 
+## Developer tools in 1.3
+
+Create a separate project in a new directory from this checkout, even without a network connection. Install its dependencies with `npm ci` when you are ready to run it.
+
+```sh
+node packages/create-web3d-kit/cli.mjs ../my-scene
+npm run glb -- inspect models/kino.glb
+npm run glb -- optimize models/kino.glb models/kino-small.glb
+```
+
+The [local CLI](packages/create-web3d-kit/README.md) also runs from the packaged archive. It is unpublished on npm. [Optimization](docs/optimization.md) writes a new GLB, never overwrites an existing file and leaves the active scene unchanged. Check your result in Studio.
+
+- [Blender exporter](integrations/blender/README.md) for selected static meshes at the current frame.
+- [Typed React component](integrations/react/README.md) for embedding the player in an iframe.
+- [Next.js example](integrations/next/README.md) with a sample camera and a folder for your own Studio export.
+
 ## Explore the demo
 
 - **Inspect the model.** Drag to orbit. On touchscreens, drag horizontally and scroll vertically. Focus the canvas to use the arrow keys and Home.

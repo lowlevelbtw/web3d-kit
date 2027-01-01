@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 · Local build
+
+- Create projects offline from the [CLI](packages/create-web3d-kit/README.md). Inspect GLB budgets and [compact models](docs/optimization.md) without overwriting the source.
+- Export selected meshes from [Blender](integrations/blender/README.md), embed a Studio ZIP in [React](integrations/react/README.md) and test it in [Next.js](integrations/next/README.md).
+- Show live frame rate on wide Studio screens during automatic rotation. Keep generated Next.js files out of source checks.
+
 ## 1.2.0 · Local build
 
 - Added [six product scenes](docs/gallery.md) including a layered watch, car paint and wheel finishes, architecture views, sneaker materials, a headphone turntable and a scroll-driven phone.

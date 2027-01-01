@@ -2,6 +2,9 @@
 	"name": "web3d-starter",
 	"private": true,
 	"scripts": {
+		"create": "node packages/create-web3d-kit/cli.mjs",
+		"glb": "node scripts/glb.mjs",
+		"templates": "node scripts/design-a.mjs && node scripts/design-b.mjs",
 		"model": "node scripts/model.mjs",
 		"build": "node scripts/build.mjs",
 		"dev": "npm run build && node scripts/serve.mjs",
@@ -18,7 +21,7 @@
 		"@biomejs/biome": "2.6.11",
 		"@playwright/test": "1.66.1"
 	},
-	"version": "1.2.0",
+	"version": "1.3.0",
 	"license": "MIT",
 	"engines": {
 		"node": ">=22"

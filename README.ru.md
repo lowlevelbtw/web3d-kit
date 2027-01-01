@@ -38,6 +38,22 @@ npm run dev
 
 Откройте [Kino 35](http://127.0.0.1:4173/web3d-starter/) или [минимальный пример](http://127.0.0.1:4173/web3d-starter/example/index.html). Сервер доступен только на этом компьютере. После правок выполните `npm run build` во втором терминале и обновите вкладку. Автоматической пересборки нет.
 
+## Инструменты версии 1.3
+
+Первая команда создаст проект в новой папке. Для запуска откройте её и выполните `npm ci` и `npm run dev`. Остальные две команды запускаются из исходной папки набора.
+
+```sh
+node packages/create-web3d-kit/cli.mjs ../my-scene
+npm run glb -- inspect models/kino.glb
+npm run glb -- optimize models/kino.glb models/kino-small.glb
+```
+
+[Генератор](packages/create-web3d-kit/README.md) работает локально, без публикации в npm. [Оптимизатор](docs/optimization.md) записывает отдельную копию GLB. Откройте её в Studio и сравните с оригиналом.
+
+- [Дополнение Blender](integrations/blender/README.md) экспортирует выбранные объекты в текущем кадре.
+- [Компонент React с типами TypeScript](integrations/react/README.md) встраивает готовый просмотрщик через iframe.
+- [Пример Next.js](integrations/next/README.md) поддерживает демонстрационную камеру и ваш экспорт из Studio.
+
 ## Что попробовать
 
 - **Поверните камеру.** Перетаскивайте модель мышью или проведите пальцем по горизонтали. Для клавиатуры выберите модель клавишей Tab, затем используйте стрелки и Home.

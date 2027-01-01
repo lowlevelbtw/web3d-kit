@@ -6,7 +6,11 @@
 			"!!**/playwright-report",
 			"!!**/node_modules",
 			"!!**/dist",
-			"!!**/.taste-skill"
+			"!!**/.taste-skill",
+			"!!integrations/next/public",
+			"!!integrations/next/generated",
+			"!!integrations/next/.next",
+			"!!integrations/next/next-env.d.ts"
 		]
 	}
 }

@@ -1,0 +1,26 @@
+{
+	"name": "web3d-next-example",
+	"version": "1.3.0",
+	"private": true,
+	"scripts": {
+		"dev": "node prepare.mjs && next dev --hostname 127.0.0.1 --port 4509",
+		"build": "node prepare.mjs && next build",
+		"start": "next start --hostname 127.0.0.1 --port 4509",
+		"typecheck": "node prepare.mjs && tsc --noEmit",
+		"test": "node prepare.mjs && tsc --ignoreConfig --outDir generated/test --module nodenext --jsx react-jsx --skipLibCheck --target ES2022 --strict generated/Web3DViewer.tsx && node --test viewer.test.cjs"
+	},
+	"dependencies": {
+		"next": "16.5.3",
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
+	},
+	"devDependencies": {
+		"@types/node": "22.20.8",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"typescript": "7.1.2"
+	},
+	"engines": {
+		"node": ">=22"
+	}
+}

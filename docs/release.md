@@ -1,0 +1,30 @@
+# Release and GitHub Pages
+
+## Prepare a release
+
+1. Review the exact public tree and its entire history. Check Git author metadata, nested media and workflows. Exclude private branches and unlicensed assets. Keep the upstream repository private when a new history is needed.
+2. Verify [rights and notices](../THIRD_PARTY.md) and a private reporting channel. Enable GitHub private vulnerability reporting when available. Follow [SECURITY.md](../SECURITY.md).
+3. In a fresh copy, run `npm ci`, install the Playwright browsers as described in the [README](../README.md), run `npm audit` and `npm run check` on Windows and Linux. Confirm CI on the release commit. Review both pages, fallback, mobile interaction, screenshots and links.
+4. Confirm that `package.json`, the lockfile and changelog agree. Only after maintainer approval, date the release notes and tag the reviewed commit. Use a source archive that excludes build caches, dependencies, test traces and the Git database.
+
+## Stage the static site
+
+`npm run build` regenerates `dist/` from a file list. Relative URLs support both a project subpath and a custom domain. A local preview has `noindex` until a final address is known.
+
+For production, set `SITE_URL` to the approved HTTPS root of the **site**, including the project path and final slash, before running the build. In PowerShell use `$env:SITE_URL`. In a POSIX shell export `SITE_URL`. The build writes a distinct absolute canonical link for the root and for `example/`. Inspect both HTML files, then unset the variable for local builds.
+
+Use `npm run preview` and open `http://127.0.0.1:4173/web3d-starter/`. Check the minimal example from Scene guide. Keep `LICENSE`, `THIRD_PARTY.md` and all vendor headers in the output.
+
+## Deployment boundary
+
+The [checks workflow](../.github/workflows/checks.yml) has read-only repository access. It contains no Pages deployment or release step. When publication has been approved, follow [GitHub's Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). Upload only `dist/` as the Pages artifact. Restrict deployment to reviewed commits, pin action versions by full SHA and protect the Pages environment. Recheck canonical links, model loading and the nested example on the deployed domain.
+
+## Suggested repository metadata
+
+**Description**
+
+Build interactive 3D product pages with Three.js, GSAP and Blender. Includes a GLB viewer, an exploded camera demo and cross-browser WebGL tests.
+
+**Topics**
+
+`threejs` `webgl` `webgl2` `javascript` `gsap` `gltf` `glb` `blender` `pbr` `3d-viewer` `product-configurator` `playwright` `starter-template` `github-pages`

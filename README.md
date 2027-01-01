@@ -1,0 +1,79 @@
+# Web3D Starter
+
+[Русская версия](README.ru.md) · [Build your own scene](docs/guide.md) · [Contributing](CONTRIBUTING.md)
+
+Build interactive product pages with **Three.js, GSAP and plain JavaScript**. Start with a Blender cube and a slider, or adapt a working 3D camera configurator with material choices and a scroll-driven exploded view.
+
+[![MIT for project code](https://img.shields.io/badge/code-MIT-242424)](LICENSE)
+[![Node.js 22 or newer](https://img.shields.io/badge/Node.js-22%2B-35774a)](package.json)
+[![Playwright browser suite](https://img.shields.io/badge/tests-Playwright-385997)](playwright.config.js)
+
+![Kino 35 running in a browser, with the silver finish selected and a real-time view of the lens](docs/media/desktop.webp)
+
+## Run locally
+
+Install [Node.js](https://nodejs.org/) 22 or newer with npm. Open a terminal in a clone or extracted source archive.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [Kino 35](http://127.0.0.1:4173/web3d-starter/) or the [minimal viewer](http://127.0.0.1:4173/web3d-starter/example/index.html). The server listens on loopback. After edits, run `npm run build` in a second terminal and refresh the page. There is no watch step.
+
+## Explore the demo
+
+- **Inspect the model.** Drag to orbit. On touchscreens, drag horizontally and scroll vertically. Focus the canvas to use the arrow keys and Home.
+- **Try three finishes.** Switch between silver, graphite and tangerine. Watch the studio reflections move over the metal and coated glass.
+- **See the assembly.** Scroll between the body, optics and separated lens groups. Reduced motion switches directly between views. A still image and text remain available without WebGL 2.
+
+<details>
+<summary>Watch the 12-second browser capture (GIF)</summary>
+
+![Orbiting the camera, changing its finish and separating the lens groups](docs/media/tour.gif)
+
+</details>
+
+[Mobile screenshot](docs/media/mobile.webp) · [Exploded view](docs/media/assembly.webp)
+
+## Choose a starting point
+
+| Goal                                                   | Start here                                                             |
+| ------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Show a Blender model with a keyboard-accessible slider | [Small viewer](example/viewer.js)                                      |
+| Make a material configurator                           | [Finish buttons](index.html) and [PBR setup](studio.js)                |
+| Explain how a product fits together                    | [Camera timeline](studio.js) and [scroll mapping](app.js)              |
+| Generate or modify the camera mesh                     | [Model generator](scripts/model.mjs) and [source guide](docs/guide.md) |
+
+`models/` contains the original camera GLB and fallback image. `fixtures/` contains the Blender cube. [assets.json](assets.json) links to optional CC0 assets. The demo uses no remote models, textures or fonts.
+
+## Build and test
+
+```sh
+npm run build
+npm run preview
+```
+
+The build copies an explicit file list and local npm modules into `dist/`. The output works below a project path. See [GitHub Pages and release checks](docs/release.md) before publishing.
+
+Install Playwright browsers once per version. On Windows, run the following commands.
+
+```sh
+npx playwright install --no-shell chromium firefox webkit
+npm run check
+```
+
+On Ubuntu, use a machine where installing browser system packages is allowed.
+
+```sh
+npx playwright install --with-deps --no-shell chromium firefox webkit
+CI=true LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a npm run check
+```
+
+`npm run check` runs Biome, builds the site, tests canonical URL handling and starts Playwright on a separate port. `npm test` alone needs an existing build. Tests cover WebGL pixels, the model viewer, keyboard controls, browser errors, a touch viewport and fallback rendering. Mobile coverage is emulated.
+
+## Project
+
+[Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+
+Original code, camera artwork and captures are [MIT licensed](LICENSE). Three.js is MIT licensed. GSAP has [separate terms](THIRD_PARTY.md). Review those terms before reusing it in a visual animation builder.

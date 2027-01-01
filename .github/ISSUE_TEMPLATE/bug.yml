@@ -1,0 +1,30 @@
+name: Browser or rendering bug
+description: Report a reproducible problem with setup, rendering or interaction.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use SECURITY.md for vulnerabilities. Redact private paths and data.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Include the commit, page, commands and smallest useful example.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Node version, browser version and device or emulator
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted errors or screenshots

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Minimal GLB viewer · Web3D Starter</title>
+  <meta name="description" content="Rotate a local Blender mesh with a single slider in a small Three.js example.">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="./viewer.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <a href="../">← Web3D Starter</a>
+  <main>
+    <h1>Minimal GLB viewer</h1>
+    <p>Move the slider to rotate a cube exported from Blender.</p>
+    <canvas width="680" height="500" aria-label="Orange cube, lit from above" role="img"></canvas>
+    <label for="angle">Rotation <output for="angle">30°</output></label>
+    <input id="angle" type="range" min="0" max="360" value="30" disabled>
+    <p id="status" role="status">Loading mesh…</p>
+  </main>
+</body>
+</html>

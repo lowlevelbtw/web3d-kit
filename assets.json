@@ -1,0 +1,122 @@
+[
+	{
+		"id": "aerial_grass_rock",
+		"kind": "Materials",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/aerial_grass_rock"
+	},
+	{
+		"id": "brown_leather",
+		"kind": "Materials",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/brown_leather"
+	},
+	{
+		"id": "carrot_cake",
+		"kind": "Models",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/carrot_cake"
+	},
+	{
+		"id": "ceramic_vase_01",
+		"kind": "Models",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/ceramic_vase_01"
+	},
+	{
+		"id": "coast_rocks_01",
+		"kind": "Models",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/coast_rocks_01"
+	},
+	{
+		"id": "concrete_wall_004",
+		"kind": "Materials",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/concrete_wall_004"
+	},
+	{
+		"id": "croissant",
+		"kind": "Models",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/croissant"
+	},
+	{
+		"id": "fabric_pattern_07",
+		"kind": "Materials",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/fabric_pattern_07"
+	},
+	{
+		"id": "forest_slope",
+		"kind": "HDRI",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/forest_slope"
+	},
+	{
+		"id": "kloofendal_48d_partly_cloudy_puresky",
+		"kind": "HDRI",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+	},
+	{
+		"id": "marble_01",
+		"kind": "Materials",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/marble_01"
+	},
+	{
+		"id": "rock_boulder_dry",
+		"kind": "Materials",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/rock_boulder_dry"
+	},
+	{
+		"id": "rusty_metal_02",
+		"kind": "Materials",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/rusty_metal_02"
+	},
+	{
+		"id": "strawberry_chocolate_cake",
+		"kind": "Models",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/strawberry_chocolate_cake"
+	},
+	{
+		"id": "studio_small_08",
+		"kind": "HDRI",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/studio_small_08"
+	},
+	{
+		"id": "studio_small_09",
+		"kind": "HDRI",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/studio_small_09"
+	},
+	{
+		"id": "venice_sunset",
+		"kind": "HDRI",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/venice_sunset"
+	},
+	{
+		"id": "wooden_bowl_01",
+		"kind": "Models",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/wooden_bowl_01"
+	},
+	{
+		"id": "wood_floor_deck",
+		"kind": "Materials",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/wood_floor_deck"
+	},
+	{
+		"id": "wood_table_001",
+		"kind": "Materials",
+		"license": "CC0",
+		"url": "https://polyhaven.com/a/wood_table_001"
+	}
+]

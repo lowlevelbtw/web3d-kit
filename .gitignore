@@ -1,0 +1,13 @@
+node_modules/
+.tools/
+test-results/
+playwright-report/
+work/
+.env*
+.taste-skill/
+dist/
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+{
+	"name": "web3d-starter",
+	"private": true,
+	"scripts": {
+		"model": "node scripts/model.mjs",
+		"build": "node scripts/build.mjs",
+		"dev": "npm run build && node scripts/serve.mjs",
+		"preview": "node scripts/serve.mjs",
+		"test": "node --test scripts/pages.test.mjs && playwright test",
+		"lint": "biome ci .",
+		"check": "npm run lint && npm run build && npm test"
+	},
+	"dependencies": {
+		"gsap": "3.15.1",
+		"three": "0.187.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@playwright/test": "1.66.1"
+	},
+	"version": "1.0.0",
+	"license": "MIT",
+	"engines": {
+		"node": ">=22"
+	}
+}

@@ -1,0 +1,56 @@
+import {
+	copyFileSync,
+	mkdirSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { pageHTML, siteRoot } from "./pages.mjs";
+
+const url = siteRoot(process.env.SITE_URL);
+const root = fileURLToPath(new URL("../", import.meta.url));
+const site = resolve(root, "dist");
+rmSync(site, { recursive: true, force: true });
+
+function copy(source, target = source) {
+	const destination = resolve(site, target);
+	mkdirSync(dirname(destination), { recursive: true });
+	copyFileSync(resolve(root, source), destination);
+}
+
+// Only these files go to Pages. Never copy the repository or node_modules wholesale.
+for (const file of [
+	"LICENSE",
+	"THIRD_PARTY.md",
+	"app.js",
+	"studio.js",
+	"style.css",
+	"mark.svg",
+	"models/kino.glb",
+	"models/poster.webp",
+	"fixtures/cube.glb",
+	"example/viewer.css",
+	"example/viewer.js",
+])
+	copy(file);
+for (const file of ["three.core.js", "three.module.js"])
+	copy(`node_modules/three/build/${file}`, `vendor/${file}`);
+for (const file of [
+	"loaders/GLTFLoader.js",
+	"utils/BufferGeometryUtils.js",
+	"utils/SkeletonUtils.js",
+	"environments/RoomEnvironment.js",
+])
+	copy(`node_modules/three/examples/jsm/${file}`, `vendor/${file}`);
+copy("node_modules/gsap/dist/gsap.min.js", "vendor/gsap.min.js");
+
+for (const path of ["", "example/"]) {
+	const file = `${path}index.html`;
+	const html = readFileSync(resolve(root, file), "utf8");
+	writeFileSync(resolve(site, file), pageHTML(html, url, path));
+}
+writeFileSync(resolve(site, ".nojekyll"), "");
+console.log("Built dist/");

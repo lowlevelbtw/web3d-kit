@@ -1,0 +1,22 @@
+# Changelog
+
+## 1.0.0 · Unreleased
+
+Initial release candidate for local review.
+
+### Added
+
+- A real-time film camera with three finishes, an orbit camera, scroll-linked lens assembly and a still-image fallback.
+- A small Blender GLB viewer and a reproducible camera mesh generator.
+- A static Pages build, English and Russian quick starts, an asset guide and contributor templates.
+- Browser checks for interaction, keyboard controls, fallback rendering and the minimal viewer.
+
+### Changed
+
+- The WebGL regression test now checks model and background pixels and browser errors.
+- Playwright uses its own browser installations. The Windows-only launcher and parent-directory dependencies are gone.
+- The CI matrix covers Windows and Ubuntu. Actions are pinned and checks run without write permissions.
+
+### Migration
+
+Run `npm ci` and install the current Playwright browsers. Use `npm run check` for a full run. `npm test` expects `dist/` to exist. The development server defaults to port 4173 and browser tests use 4174.

@@ -1,33 +1,44 @@
-# Web3D Kit · Web3D Starter
+# Web3D Kit
 
-**Build a product page from a Blender model.** Drop a self-contained GLB into Studio, set the lighting, choose a finish and tune the camera. Export a static site with its own interactive viewer. The model stays in your browser until you choose to share the files.
+**Turn a Blender model into an interactive product page.** Drop a self-contained GLB into your browser, edit the scene and export a static Three.js site. Your model stays on your device.
 
-[Studio quick start](docs/studio.md) · [Open Studio](https://mkostoev10-hue.github.io/web3d-kit/studio/)
+**[Live demo](https://mkostoev10-hue.github.io/web3d-kit/)** · **[Open Studio](https://mkostoev10-hue.github.io/web3d-kit/studio/)** · **[Use this template](https://github.com/mkostoev10-hue/web3d-kit/generate)** · [По-русски](README.ru.md)
 
-![Studio with the real-time camera preview and controls for light, materials and motion](docs/media/studio.webp)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/desktop.webp">
+  <img src="docs/media/tour.gif" alt="The Kino 35 camera rotates, changes finish and separates into lens groups">
+</picture>
 
-[Phone layout](docs/media/studio-mobile.webp)
+[Good first issues](https://github.com/mkostoev10-hue/web3d-kit/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Ask a question or share a scene](https://github.com/mkostoev10-hue/web3d-kit/discussions) · [30-second video](https://github.com/mkostoev10-hue/web3d-kit/releases/tag/v1.3.0)
 
-**Choose a starting model.** Open the [gallery](https://mkostoev10-hue.github.io/web3d-kit/gallery/), change the wheels on the coupe or separate the watch layers. Download the original GLB or take the preset into Studio for editing. [Explore the six templates](docs/gallery.md).
+## Export your first site
 
-![Gallery with the Axis phone and controls for the front and rear views](docs/media/gallery.webp)
+1. Open the [mechanical watch](https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=watch) and choose **Edit in Studio**. To try your own model, choose **Import GLB** in Studio.
+2. Drag to choose a viewing angle, adjust **Intensity** and check **Mobile preview**.
+3. Select **Download site**. Extract `Web3D-site.zip` and [serve the folder over HTTP](docs/studio.md#open-the-exported-page).
 
-[Live demo](https://mkostoev10-hue.github.io/web3d-kit/) · [Minimal GLB viewer](https://mkostoev10-hue.github.io/web3d-kit/example/) · [Code examples](docs/recipes.md)
+The ZIP includes your model, settings and viewer. Check the model and its metadata before sharing.
 
-[Русская версия](README.ru.md) · [Build your own scene](docs/guide.md) · [Contributing](CONTRIBUTING.md)
+## Six interactive examples
 
-Studio and its downloaded player use Three.js and plain JavaScript. The original camera demo uses GSAP for its scroll-driven exploded view.
+Pick a scene from the [gallery](https://mkostoev10-hue.github.io/web3d-kit/gallery/). Use **Edit in Studio** to open the original preset, then adjust it before exporting.
 
-[![Windows and Ubuntu checks](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml)
-[![MIT for project code](https://img.shields.io/badge/code-MIT-242424)](LICENSE)
-[![Node.js 22 or newer](https://img.shields.io/badge/Node.js-22%2B-35774a)](package.json)
-[![Playwright browser suite](https://img.shields.io/badge/tests-Playwright-385997)](playwright.config.js)
+<p>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=watch"><img src="models/templates/watch.webp" width="32%" alt="Separate the layers of the Meridian watch"></a>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=car"><img src="models/templates/car.webp" width="32%" alt="Change the paint on the Flux coupe"></a>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=house"><img src="models/templates/house.webp" width="32%" alt="Explore the Terrace house"></a>
+</p>
+<p>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=sneaker"><img src="models/templates/sneaker.webp" width="32%" alt="Compare finishes on the Ridge sneaker"></a>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=headphones"><img src="models/templates/headphones.webp" width="32%" alt="Rotate the Phase headphones"></a>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=phone"><img src="models/templates/phone.webp" width="32%" alt="Inspect the cameras on the Axis phone"></a>
+</p>
 
-![Kino 35 running in a browser, with the silver finish selected and a real-time view of the lens](docs/media/desktop.webp)
+[Gallery guide](docs/gallery.md) · [Studio guide](docs/studio.md) · [Desktop preview](docs/media/studio.webp) · [Phone preview](docs/media/studio-mobile.webp)
 
 ## Run locally
 
-Install [Node.js](https://nodejs.org/) 22 or newer with npm. Open the folder of this version and start at `npm ci`. To use the public version instead, include the first two lines.
+Install [Node.js](https://nodejs.org/) 22 or newer with npm. If you already have the source, open the project folder and start at `npm ci`.
 
 ```sh
 git clone https://github.com/mkostoev10-hue/web3d-kit.git
@@ -36,7 +47,7 @@ npm ci
 npm run dev
 ```
 
-Open [Kino 35](http://127.0.0.1:4173/web3d-starter/) or the [minimal viewer](http://127.0.0.1:4173/web3d-starter/example/index.html). The server listens on loopback. After edits, run `npm run build` in a second terminal and refresh the page. There is no watch step.
+Open [Kino 35](http://127.0.0.1:4173/web3d-starter/), [Studio](http://127.0.0.1:4173/web3d-starter/studio/) or the [minimal viewer](http://127.0.0.1:4173/web3d-starter/example/index.html). The server listens on loopback. After edits, run `npm run build` in a second terminal and refresh the page. There is no watch step.
 
 ## Developer tools in 1.3
 
@@ -60,16 +71,13 @@ The [local CLI](packages/create-web3d-kit/README.md) also runs from the packaged
 - **Try three finishes.** Switch between silver, graphite and tangerine. Watch the studio reflections move over the metal and coated glass.
 - **See the assembly.** Scroll between the body, optics and separated lens groups. Reduced motion switches directly between views. A still image and text remain available without WebGL 2.
 
-<details>
-<summary>Watch the 12-second browser capture (GIF)</summary>
-
-![Orbiting the camera, changing its finish and separating the lens groups](docs/media/tour.gif)
-
-</details>
-
 [Mobile screenshot](docs/media/mobile.webp) · [Exploded view](docs/media/assembly.webp)
 
 ## Choose a starting point
+
+Studio and the exported viewer use Three.js and plain JavaScript. The camera demo uses GSAP to separate the lens groups as you scroll.
+
+[Minimal GLB viewer](https://mkostoev10-hue.github.io/web3d-kit/example/) · [Code examples](docs/recipes.md) · [Build your own scene](docs/guide.md)
 
 | Goal                                                   | Start here                                                             |
 | ------------------------------------------------------ | ---------------------------------------------------------------------- |
@@ -107,7 +115,12 @@ CI=true LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a npm run check
 
 ## Project
 
-[Contributors](CONTRIBUTORS.md) · [Releases](https://github.com/mkostoev10-hue/web3d-kit/releases)
+[![Windows and Ubuntu checks](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml)
+[![MIT for project code](https://img.shields.io/badge/code-MIT-242424)](LICENSE)
+[![Node.js 22 or newer](https://img.shields.io/badge/Node.js-22%2B-35774a)](package.json)
+[![Playwright browser suite](https://img.shields.io/badge/tests-Playwright-385997)](playwright.config.js)
+
+[Contributing](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Releases](https://github.com/mkostoev10-hue/web3d-kit/releases)
 
 [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 

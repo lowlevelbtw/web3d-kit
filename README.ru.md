@@ -1,29 +1,40 @@
-# Web3D Kit · Web3D Starter
+# Web3D Kit
 
-**Соберите интерактивную страницу из модели Blender.** Перетащите автономный GLB в Studio, настройте освещение, цвет и движение камеры. Скачайте готовый сайт с собственным просмотрщиком. Модель обрабатывается локально в браузере.
+**Создайте интерактивную страницу товара из модели Blender.** Перетащите автономный GLB в браузер, настройте сцену и скачайте готовый сайт на Three.js. Модель остаётся на вашем устройстве.
 
-[Инструкция по Studio](docs/studio.ru.md) · [Открыть Studio](https://mkostoev10-hue.github.io/web3d-kit/studio/)
+**[Открыть демо](https://mkostoev10-hue.github.io/web3d-kit/)** · **[Открыть Studio](https://mkostoev10-hue.github.io/web3d-kit/studio/)** · **[Использовать шаблон](https://github.com/mkostoev10-hue/web3d-kit/generate)** · [English](README.md)
 
-![Интерфейс Studio с настройками освещения, материалов и движения камеры](docs/media/studio.webp)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/desktop.webp">
+  <img src="docs/media/tour.gif" alt="Камера Kino 35 вращается, меняет цвет корпуса, затем объектив разделяется на секции">
+</picture>
 
-[Мобильная версия](docs/media/studio-mobile.webp)
+[Задачи для новичков](https://github.com/mkostoev10-hue/web3d-kit/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [Задать вопрос или показать свою сцену](https://github.com/mkostoev10-hue/web3d-kit/discussions) · [Видео за 30 секунд](https://github.com/mkostoev10-hue/web3d-kit/releases/tag/v1.3.0)
 
-**Выберите модель.** Откройте [галерею](https://mkostoev10-hue.github.io/web3d-kit/gallery/), смените цвет дисков купе или разберите часы на слои. Скачайте исходный GLB или откройте модель в Studio для настройки. [Описание шести примеров](docs/gallery.md).
+## Первый экспорт
 
-![Модель телефона Axis в галерее и кнопки смены ракурса](docs/media/gallery.webp)
+1. Откройте [механические часы](https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=watch) и нажмите **Edit in Studio**. Чтобы загрузить свою модель, выберите **Import GLB** в Studio.
+2. Поверните часы, настройте яркость света (**Intensity**) и проверьте, как выглядит сцена на узком экране (**Mobile preview**).
+3. Нажмите **Download site**. Распакуйте `Web3D-site.zip` и [откройте сайт через HTTP-сервер](docs/studio.ru.md#как-открыть-готовую-страницу).
 
-[Открыть демо](https://mkostoev10-hue.github.io/web3d-kit/) · [Пример с GLB](https://mkostoev10-hue.github.io/web3d-kit/example/) · [Примеры кода](docs/recipes.md)
+В архив входят модель, настройки и просмотрщик. Перед публикацией проверьте содержимое модели и её метаданные.
 
-[English](README.md) · [Руководство разработчика](docs/guide.md) · [Как внести вклад](CONTRIBUTING.md)
+## Шесть интерактивных примеров
 
-Studio и экспортированный сайт используют Three.js и обычный JavaScript. В первом примере с камерой анимацией объектива управляет GSAP.
+Выберите сцену в [галерее](https://mkostoev10-hue.github.io/web3d-kit/gallery/). Нажмите **Edit in Studio**, чтобы открыть исходную версию сцены и настроить её перед экспортом.
 
-[![Проверки на Windows и Ubuntu](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml)
-[![Код под MIT](https://img.shields.io/badge/code-MIT-242424)](LICENSE)
-[![Node.js от 22](https://img.shields.io/badge/Node.js-22%2B-35774a)](package.json)
-[![Тесты Playwright](https://img.shields.io/badge/tests-Playwright-385997)](playwright.config.js)
+<p>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=watch"><img src="models/templates/watch.webp" width="32%" alt="Разобрать часы Meridian по слоям"></a>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=car"><img src="models/templates/car.webp" width="32%" alt="Изменить цвет купе Flux"></a>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=house"><img src="models/templates/house.webp" width="32%" alt="Осмотреть дом Terrace"></a>
+</p>
+<p>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=sneaker"><img src="models/templates/sneaker.webp" width="32%" alt="Сравнить материалы кроссовка Ridge"></a>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=headphones"><img src="models/templates/headphones.webp" width="32%" alt="Повернуть наушники Phase"></a>
+  <a href="https://mkostoev10-hue.github.io/web3d-kit/gallery/?model=phone"><img src="models/templates/phone.webp" width="32%" alt="Рассмотреть камеры телефона Axis"></a>
+</p>
 
-![Камера Kino 35 в браузере, выбран серебристый корпус](docs/media/desktop.webp)
+[Руководство по галерее](docs/gallery.md) · [Инструкция по Studio](docs/studio.ru.md) · [На компьютере](docs/media/studio.webp) · [На телефоне](docs/media/studio-mobile.webp)
 
 ## Быстрый запуск
 
@@ -36,7 +47,7 @@ npm ci
 npm run dev
 ```
 
-Откройте [Kino 35](http://127.0.0.1:4173/web3d-starter/) или [минимальный пример](http://127.0.0.1:4173/web3d-starter/example/index.html). Сервер доступен только на этом компьютере. После правок выполните `npm run build` во втором терминале и обновите вкладку. Автоматической пересборки нет.
+Откройте [Kino 35](http://127.0.0.1:4173/web3d-starter/), [Studio](http://127.0.0.1:4173/web3d-starter/studio/) или [минимальный пример](http://127.0.0.1:4173/web3d-starter/example/index.html). Сервер доступен только на этом компьютере. После правок выполните `npm run build` во втором терминале и обновите вкладку. Автоматической пересборки нет.
 
 ## Инструменты версии 1.3
 
@@ -60,16 +71,13 @@ npm run glb -- optimize models/kino.glb models/kino-small.glb
 - **Измените отделку.** Сравните серебристый, графитовый и оранжевый корпус. При повороте заметно, как студийный свет отражается в металле и стекле.
 - **Рассмотрите объектив.** Прокрутка раздвигает три секции вдоль оптической оси. При включённом уменьшении движения виды переключаются сразу. Без WebGL 2 доступны снимок и текст.
 
-<details>
-<summary>Посмотреть запись работы в браузере, около 12 секунд (GIF)</summary>
-
-![Вращение камеры, смена цвета и разборка объектива](docs/media/tour.gif)
-
-</details>
-
 [Мобильный экран](docs/media/mobile.webp) · [Разборка объектива](docs/media/assembly.webp)
 
 ## С чего начать свой сайт
+
+Редактор Studio и экспортированный сайт используют Three.js и обычный JavaScript. В демо с камерой GSAP управляет разборкой объектива при прокрутке.
+
+[Пример с GLB](https://mkostoev10-hue.github.io/web3d-kit/example/) · [Примеры кода](docs/recipes.md) · [Руководство разработчика](docs/guide.md)
 
 | Задача                                             | Где смотреть                                                    |
 | -------------------------------------------------- | --------------------------------------------------------------- |
@@ -107,7 +115,12 @@ CI=true LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a npm run check
 
 ## Проект
 
-[Разработчики](CONTRIBUTORS.md) · [Релизы](https://github.com/mkostoev10-hue/web3d-kit/releases)
+[![Проверки на Windows и Ubuntu](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml)
+[![Код под MIT](https://img.shields.io/badge/code-MIT-242424)](LICENSE)
+[![Node.js от 22](https://img.shields.io/badge/Node.js-22%2B-35774a)](package.json)
+[![Тесты Playwright](https://img.shields.io/badge/tests-Playwright-385997)](playwright.config.js)
+
+[Как внести вклад](CONTRIBUTING.md) · [Разработчики](CONTRIBUTORS.md) · [Релизы](https://github.com/mkostoev10-hue/web3d-kit/releases)
 
 [Изменения](CHANGELOG.md) · [Планы](ROADMAP.md) · [Безопасность](SECURITY.md) · [Правила общения](CODE_OF_CONDUCT.md)
 

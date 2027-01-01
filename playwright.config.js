@@ -1,6 +1,8 @@
 const port = process.env.TEST_PORT || "4174";
 const baseURL = `http://127.0.0.1:${port}/web3d-starter/`;
 const headless = !(process.platform === "linux" && process.env.CI);
+// Windows runners have no dedicated GPU. WARP runs the WebGL pixel tests on the CPU.
+const windowsCI = process.platform === "win32" && !!process.env.CI;
 
 module.exports = {
 	testMatch: "**/*.spec.cjs",
@@ -34,7 +36,18 @@ module.exports = {
 		},
 		{
 			name: "Firefox",
-			use: { browserName: "firefox", headless },
+			use: {
+				browserName: "firefox",
+				headless,
+				launchOptions: windowsCI
+					? {
+							firefoxUserPrefs: {
+								"webgl.force-enabled": true,
+								"webgl.angle.force-warp": true,
+							},
+						}
+					: {},
+			},
 		},
 		{
 			name: "WebKit",

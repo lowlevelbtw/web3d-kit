@@ -1,0 +1,36 @@
+# Web3D player
+
+The extracted folder is a static website. It includes your model, the saved view and local Three.js modules. No build step or external CDN is needed.
+
+## Preview
+
+Extract the whole ZIP. If Python 3 is installed, open a terminal in this folder and run
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local player](http://127.0.0.1:8000/). A WebGL 2 browser and an HTTP or HTTPS server are required. Opening the HTML file by double-clicking it may block the modules.
+
+## Controls
+
+- Drag or focus the model and use the arrow keys to orbit. Use plus and minus to zoom.
+- Move the Rotation slider to set a horizontal angle. Reset view returns to the saved view.
+- With scroll animation enabled, scroll the player page to orbit. Reduced motion turns off automatic movement.
+
+## Publish or embed
+
+Everything in this folder, including the original `model.glb` and its metadata, is downloadable once hosted. Check ownership, attribution and private information first. The included license covers the player and original Web3D Kit assets. Imported models and textures keep their own licenses. Keep [LICENSE](LICENSE), [third-party notices](THIRD_PARTY.md) and library headers intact. The export uses Three.js. It does not ship GSAP or the editor.
+
+Use a static host that serves `.mjs` and `.js` as JavaScript. Preserve the directory layout. Set the canonical URL in `index.html` when the final public address is known. The page title and heading can be edited there. Edit `settings.json` to change the initial view.
+
+To embed the website under `/product/`, put the complete folder there and add the following HTML to the parent page. Replace the iframe title with a specific description of your product.
+
+```html
+<iframe
+  src="/product/"
+  title="Interactive 3D product"
+  loading="lazy"
+  style="width:100%;height:65vh;min-height:280px;border:0"
+></iframe>
+```

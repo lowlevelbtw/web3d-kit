@@ -1,0 +1,45 @@
+# Studio · From a GLB to a working site
+
+[Русский](studio.ru.md) · [Project setup](../README.md) · [Blender export](guide.md#1-export-a-model)
+
+Studio turns one self-contained 3D model into an interactive static page. You can try the whole workflow with the included camera or [Blender cube](../fixtures/cube.glb).
+
+## First export
+
+1. With Node.js 22+ and npm, run `npm ci` once in the project folder, then `npm run dev`. Open [Studio](http://127.0.0.1:4173/web3d-starter/studio/) in a WebGL 2 browser.
+2. Keep the camera or choose **Import GLB** and select `fixtures/cube.glb`. You can also drop a single `.glb` onto Studio.
+3. Give the page a **Site title**. Pick a background, adjust **Intensity** and change **Roughness**. Drag the model to see highlights shift. Switch **Tint** off to restore the original materials.
+4. Select **Mobile preview** to check the crop in a narrow frame. Adjust **Zoom** if the subject clips. Switch back with **Fit preview**. Test on a physical phone separately.
+5. Choose **Download site**. Extract `Web3D-site.zip` into its own folder. The archive includes `index.html`, `model.glb`, `settings.json`, the viewer, its dependencies and notices.
+
+## Open the exported page
+
+In the extracted folder, next to `index.html`, start a local server with Python 3.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the exported site](http://127.0.0.1:8000/). Check the title, finish and framing, then try rotating the model. Press Ctrl+C in that terminal to stop the server. Opening `index.html` via `file://` can block module and model loading.
+
+For hosting, keep the extracted folder structure intact. Serve `.mjs` files as JavaScript. Keep the license notices and set the canonical URL in `index.html` once the public address is known.
+
+**Privacy.** Studio reads your GLB in the browser. The ZIP contains the model itself, including embedded metadata. Before sharing, check [asset rights and credits](guide.md#asset-checklist), scrub private data from the original and export again.
+
+## Controls
+
+- **Camera.** Drag to orbit. On touchscreens, swipe horizontally. Focus the preview and use the arrow keys, `+`, `-` or Home. **Azimuth** turns around the object. **Elevation** changes the viewing height.
+- **Motion.** Try **Auto rotate** or enable **Rotate on scroll** and scroll over the preview. Reduced motion suppresses both effects. Imported animation clips stay in their static pose.
+- **Finish.** Changing color, metalness or roughness enables **Tint**. Name paintable meshes `PaintBody` or `PaintTrim` to limit changes to those surfaces. Without a case-sensitive `Paint` prefix, the change applies across the model.
+- **Explode.** Export separate top-level parts to spread them apart. A single merged mesh stays together.
+- **Reset.** Restore the scene defaults while keeping the selected model, title and preview size.
+
+## If an import fails
+
+Use a GLB 2.0 file with a single binary chunk. Embed geometry and PNG or JPEG images. Remove URI references, including data URLs. Re-export without Draco, Meshopt, KTX, WebP, GPU instancing or sparse accessors.
+
+- File up to 32 MiB, including at most 4 MiB of JSON.
+- Up to 1,000,000 triangles per scene, 4,096 primitives and 8,192 nodes.
+- Up to 4,096 pixels per image side and 16,777,216 pixels across all images.
+
+These are import limits. For smoother interaction on phones, start with smaller images and simplify dense meshes.

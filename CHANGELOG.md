@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 · Local build
+
+- Added a [GLB editor](docs/studio.md) with drag and drop, lighting and material controls, camera motion, mobile preview and a standalone ZIP export.
+- Added a shared Three.js viewer, GLB validation, resource limits and tests that open the exported site in a separate server.
+- Updated the camera page with a Studio shortcut and translucent controls. Existing camera and cube links still work.
+
 ## [1.0.0](https://github.com/mkostoev10-hue/web3d-kit/releases/tag/v1.0.0) · 2027-01-01
 
 First stable release of Web3D Starter. Try the [camera demo](https://mkostoev10-hue.github.io/web3d-kit/) or the [minimal viewer](https://mkostoev10-hue.github.io/web3d-kit/example/).

@@ -1,0 +1,278 @@
+:root {
+	--ink: #161715;
+	--paper: #e9e6e0;
+	--glass: rgb(255 255 255 / 53%);
+	--rim: rgb(255 255 255 / 78%);
+	--line: rgb(0 0 0 / 12%);
+	--gutter: clamp(1rem, 3.6vmin, 3rem);
+	font:
+		100% / 1.35 -apple-system,
+		BlinkMacSystemFont,
+		system-ui,
+		sans-serif;
+	color: var(--ink);
+	background: var(--paper);
+}
+:root[data-dark] {
+	--glass: rgb(30 30 32 / 52%);
+	--rim: rgb(255 255 255 / 26%);
+	--line: rgb(255 255 255 / 16%);
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+body,
+h1,
+p,
+fieldset,
+input {
+	margin: 0;
+}
+body[data-scroll] {
+	min-height: 200dvh;
+}
+
+main {
+	position: sticky;
+	top: 0;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	height: 100dvh;
+	min-height: 14rem;
+	padding: var(--gutter);
+}
+
+header,
+fieldset,
+.rotation,
+.tools {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+}
+header {
+	justify-content: space-between;
+	gap: 1rem;
+}
+h1 {
+	font-size: clamp(1.35rem, 4.2vmin, 3.25rem);
+	font-weight: 550;
+	line-height: 1.2;
+	letter-spacing: -0.035em;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+}
+#hint {
+	flex: none;
+	font-size: 0.9rem;
+}
+.stage {
+	position: relative;
+	min-height: 0;
+}
+canvas {
+	display: block;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	touch-action: pan-y;
+	cursor: grab;
+}
+canvas:active {
+	cursor: grabbing;
+}
+.message {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	max-height: 100%;
+	width: min(31rem, 100%);
+	text-align: center;
+	overflow: auto;
+}
+#retry {
+	font: inherit;
+	text-decoration: underline;
+	padding: 0.75rem 1rem;
+	height: auto;
+	width: auto;
+}
+body[data-ready] .message {
+	display: none;
+}
+
+fieldset {
+	width: min(100%, 40rem);
+	justify-self: center;
+	gap: clamp(0.5rem, 1.6vw, 1.35rem);
+	padding: 0.4rem;
+	border: 1px solid var(--rim);
+	border-radius: 3rem;
+	background: linear-gradient(150deg, #fff2, transparent 45%), var(--glass);
+	-webkit-backdrop-filter: blur(16px) saturate(145%);
+	backdrop-filter: blur(16px) saturate(145%);
+	box-shadow:
+		inset 0 1px 0 var(--rim),
+		inset 0 -1px 3px #0001,
+		0 1px 3px #18141012,
+		0 8px 22px -7px #14120c25;
+}
+body:not([data-ready]) fieldset {
+	visibility: hidden;
+}
+button {
+	flex: none;
+	width: 2.75rem;
+	height: 2.75rem;
+	background: none;
+	color: inherit;
+	border: 0;
+	padding: 0;
+	border-radius: 50%;
+	cursor: pointer;
+}
+button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+button:enabled:hover {
+	background: var(--line);
+}
+#spin {
+	color: #181815;
+	background: linear-gradient(#ff8b50, #ff6424);
+	box-shadow:
+		inset 0 1px 1px #fffc,
+		0 2px 6px #bc45042b;
+}
+#spin:hover {
+	background: #ff824f;
+}
+#spin:disabled {
+	display: none;
+}
+#spin:active,
+.tools button:active {
+	transform: scale(0.94);
+}
+#spin:not(.playing) .stop,
+#spin.playing .start {
+	display: none;
+}
+svg {
+	display: block;
+	margin: auto;
+	width: 1.45rem;
+	stroke: currentColor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	fill: none;
+}
+#spin svg {
+	width: 1.4rem;
+	fill: currentColor;
+	stroke: none;
+}
+:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+#spin:focus-visible {
+	outline-color: var(--ink);
+}
+.rotation {
+	flex: 1;
+	gap: 1rem;
+	font-size: 0.92rem;
+	padding-left: 0.33rem;
+}
+#angle {
+	flex: 1;
+	min-width: 2.5rem;
+	height: 2.75rem;
+	color: inherit;
+	accent-color: var(--ink);
+	cursor: ew-resize;
+}
+#degrees {
+	min-width: 4ch;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.tools {
+	margin-left: auto;
+	padding-left: 0.45rem;
+	border-left: 1px solid var(--line);
+}
+#reset {
+	margin-left: 0.5rem;
+}
+
+@media (max-width: 38rem) {
+	:root {
+		--gutter: 1rem;
+	}
+	.rotation {
+		gap: 0.4rem;
+	}
+	.rotation label {
+		display: none;
+	}
+	#hint {
+		font-size: 0.82rem;
+	}
+	#reset {
+		margin-left: 0;
+	}
+	.tools {
+		padding-left: 0.25rem;
+	}
+}
+@media (max-width: 21rem) {
+	:root {
+		--gutter: 0.5rem;
+	}
+	#degrees {
+		display: none;
+	}
+	button {
+		width: 2.4rem;
+		height: 2.4rem;
+	}
+}
+@media (max-height: 22rem) {
+	:root {
+		--gutter: 0.625rem;
+	}
+	h1 {
+		font-size: 1.1rem;
+	}
+	fieldset {
+		padding: 0.2rem;
+	}
+}
+@media (prefers-reduced-transparency: reduce) {
+	fieldset {
+		background: var(--paper);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	button {
+		transition:
+			transform 0.15s ease,
+			background-color 0.15s ease;
+	}
+}
+@media (forced-colors: active) {
+	button {
+		border: 1px solid ButtonText;
+	}
+}

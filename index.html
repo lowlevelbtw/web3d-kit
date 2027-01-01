@@ -22,7 +22,10 @@
     <a href="#lens">Lens</a>
     <a href="#assembly">Assembly</a>
    </nav>
-   <button type="button" id="guide" aria-haspopup="dialog">Scene guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+   <div class="launch">
+    <button type="button" id="guide" aria-label="Scene guide" aria-haspopup="dialog"><span>Scene guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg></button>
+    <a href="./studio/" class="open-studio">Studio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   </div>
   </header>
   <div class="stage">
    <div class="shadow"></div>
@@ -62,6 +65,7 @@
  <p>Scroll or pick a view to travel from the camera body to its individual lens groups. Drag sideways on a phone to rotate.</p>
  <p>Focus the model and use the arrow keys to orbit. Home resets the pose and zoom. Your finish stays selected.</p>
  <h3>Build your own</h3>
+ <a class="notice" href="./studio/">Edit a GLB and export a website →</a><br>
  <p>Web3D Starter loads a local GLB into Three.js. GSAP links the camera path to page position. Edit <code>studio.js</code> for lighting and <code>app.js</code> for the tour.</p>
  <a class="notice" href="./example/index.html">Open the minimal GLB viewer →</a><br>
  <a class="notice" href="./THIRD_PARTY.md" target="_blank" rel="noopener">Third-party notices ↗</a>

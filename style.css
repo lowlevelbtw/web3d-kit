@@ -2,16 +2,18 @@
 	box-sizing: border-box;
 }
 :root {
-	--ink: #191918;
-	--accent: #e94211;
+	--ink: #101829;
+	--accent: #0761ce;
 	--pad: 5.1vw;
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	font:
-		16px Arial,
-		Helvetica,
+		16px -apple-system,
+		BlinkMacSystemFont,
+		"Segoe UI",
+		system-ui,
 		sans-serif;
 	color: var(--ink);
-	background: #eeede9;
+	background: #e2edfa;
 }
 body,
 h1,
@@ -29,12 +31,10 @@ main {
 	overflow: hidden;
 	display: flex;
 	align-items: center;
-	background: radial-gradient(
-		ellipse at 61% 31%,
-		#fffefa 0%,
-		#f6f5f1 43%,
-		#e8e7e2 100%
-	);
+	background:
+		radial-gradient(ellipse at 18% 55%, #ffffffeb, transparent 58%),
+		radial-gradient(ellipse at 85% 80%, #eae6fc, transparent 54%),
+		linear-gradient(154deg, #dce8f6, #c9dff7 57%, #f1f5fb);
 }
 .anchors {
 	position: absolute;
@@ -142,6 +142,56 @@ nav a[aria-current]::before {
 :where(#guide) svg {
 	width: 16px;
 }
+.launch,
+.open-studio {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.open-studio {
+	background: linear-gradient(#1477e8, #0054bc);
+	box-shadow:
+		inset 0 1px 1px #ffffff75,
+		0 4px 14px #1263cd38;
+	color: white;
+	font-size: 15px;
+	padding: 0 18px;
+	border-radius: 24px;
+}
+.open-studio svg {
+	width: 16px;
+}
+.open-studio:hover {
+	background: #084eaa;
+}
+@media (max-width: 950px) {
+	.launch #guide {
+		width: 44px;
+		padding: 0;
+	}
+	#guide span {
+		display: none;
+	}
+	#guide svg {
+		width: 20px;
+	}
+	.launch {
+		gap: 6px;
+	}
+	.open-studio {
+		gap: 6px;
+		padding: 0 13px;
+		font-size: 14px;
+	}
+}
+@media (max-width: 360px), (orientation: landscape) and (max-width: 700px) {
+	header .brand {
+		font-size: 0;
+	}
+	.open-studio svg {
+		display: none;
+	}
+}
 .stage {
 	position: absolute;
 	inset: 9% 0 9% 36%;
@@ -189,7 +239,7 @@ canvas:active {
 	color: #53534e;
 	font-size: 14px;
 }
-:where(#hint) svg {
+.stage :where(#hint) svg {
 	width: 27px;
 	height: 25px;
 }
@@ -223,6 +273,7 @@ canvas:active {
 	gap: 10px;
 }
 .kicker::before {
+	border-radius: 50%;
 	content: "";
 	width: 9px;
 	height: 9px;
@@ -236,7 +287,7 @@ h1 {
 	margin: 0.17em 0 0.23em -0.047em;
 }
 p {
-	color: #53534e;
+	color: #3b495c;
 	font-size: clamp(16px, 1.32vw, 22px);
 	line-height: 1.52;
 	letter-spacing: -0.015em;
@@ -276,6 +327,61 @@ p {
 	margin-left: 11px;
 	font-size: 15px;
 }
+nav,
+.launch #guide,
+.tools,
+dialog[open] {
+	border-radius: 48px;
+	background: linear-gradient(155deg, #ffffffae, #f5f9ff70);
+	backdrop-filter: blur(24px) saturate(170%);
+	border: 1px solid #ffffffbc;
+	box-shadow:
+		inset 0 1px 1px #fff,
+		inset 0 -1px 1px #879ac72b,
+		0 6px 25px #354f8112;
+}
+header nav {
+	gap: 0;
+	padding: 3px;
+}
+header nav a {
+	border-radius: 30px;
+	padding: 0 clamp(13px, 1.35vw, 24px);
+	font-weight: 500;
+	color: #394860;
+	font-size: 14px;
+}
+nav a[aria-current] {
+	background: #ffffffee;
+	box-shadow: 0 2px 7px #30507c21;
+	color: #075ab6;
+}
+nav a[aria-current]::before {
+	display: none;
+}
+@media (max-width: 720px) {
+	header nav a {
+		padding: 0 11px;
+		font-size: 13px;
+	}
+}
+@media (max-width: 600px) and (orientation: landscape) {
+	header nav {
+		left: 42%;
+	}
+	header nav a {
+		padding: 0 7px;
+	}
+}
+@media (prefers-reduced-transparency: reduce) {
+	header nav,
+	.launch #guide,
+	.tools,
+	dialog[open] {
+		background: #f5f9ff;
+		backdrop-filter: none;
+	}
+}
 .next {
 	min-height: 56px;
 	background: var(--ink);
@@ -303,6 +409,10 @@ footer {
 	color: #66655f;
 	gap: 14px;
 }
+.tools {
+	gap: 0;
+	padding: 3px;
+}
 #number {
 	color: var(--ink);
 	font-weight: bold;
@@ -323,7 +433,6 @@ dialog .close,
 .tools button {
 	width: 46px;
 	height: 46px;
-	border: 1px solid #b3b2ac;
 	border-radius: 50%;
 }
 dialog {
@@ -339,6 +448,7 @@ dialog::backdrop {
 	background: #15130f66;
 }
 dialog .close {
+	border: 1px solid #b3b2ac;
 	position: absolute;
 	right: 18px;
 	top: 18px;

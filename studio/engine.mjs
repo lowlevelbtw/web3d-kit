@@ -1,0 +1,565 @@
+import * as T from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { validateGLB } from "./validate.mjs";
+
+export const DEFAULTS = Object.freeze({
+	background: "#e1e9f5",
+	color: "#ff622e",
+	tint: false,
+	metalness: 0.5,
+	roughness: 0.32,
+	light: 1,
+	azimuth: 25,
+	elevation: 14,
+	zoom: 1.1,
+	explode: 0,
+	scroll: false,
+	spin: false,
+});
+
+const limits = {
+	light: [0, 3],
+	azimuth: [-180, 180],
+	elevation: [-80, 80],
+	zoom: [0.5, 2],
+	metalness: [0, 1],
+	roughness: [0, 1],
+	explode: [0, 1],
+};
+const { clamp, degToRad, euclideanModulo } = T.MathUtils;
+const wrapAngle = (angle) => euclideanModulo(angle + 180, 360) - 180;
+
+function environment(renderer) {
+	const room = new RoomEnvironment();
+	const pmrem = new T.PMREMGenerator(renderer);
+	try {
+		return pmrem.fromScene(room, 0.035);
+	} finally {
+		room.dispose();
+		pmrem.dispose();
+	}
+}
+
+// A GLB may share geometry, materials and bitmap sources across its scenes.
+function release(scenes, closeImages = true) {
+	const resources = new Set();
+	const images = new Set();
+	for (const scene of scenes) {
+		scene.traverse((object) => {
+			if (object.geometry) resources.add(object.geometry);
+			if (object.skeleton) resources.add(object.skeleton);
+			if (object.isInstancedMesh) resources.add(object);
+			if (!object.material) return;
+			for (const material of [object.material].flat()) {
+				if (resources.has(material)) continue;
+				resources.add(material);
+				for (const map of Object.values(material)) {
+					if (!map?.isTexture) continue;
+					resources.add(map);
+					images.add(map.image);
+				}
+			}
+		});
+	}
+	for (const item of resources) item.dispose();
+	if (closeImages) for (const image of images) image?.close?.();
+}
+
+async function decode(buffer) {
+	const manager = new T.LoadingManager();
+	const blobs = new Set();
+	let failed = false;
+	manager.onError = () => {
+		failed = true;
+	};
+	manager.setURLModifier((url) => {
+		if (!url.startsWith("blob:"))
+			throw new Error("Only embedded files are supported.");
+		blobs.add(url);
+		return url;
+	});
+	try {
+		const gltf = await new GLTFLoader(manager).parseAsync(buffer, "");
+		if (failed) {
+			release(gltf.scenes);
+			throw new Error(
+				"A texture could not be decoded. Export with embedded PNG or JPEG images.",
+			);
+		}
+		return gltf;
+	} finally {
+		for (const url of blobs) URL.revokeObjectURL(url);
+	}
+}
+
+function prepare({ scene, scenes }) {
+	const box = new T.Box3().setFromObject(scene);
+	const center = box.getCenter(new T.Vector3());
+	const radius = box.getBoundingSphere(new T.Sphere()).radius;
+	if (!Number.isFinite(radius) || radius <= 0)
+		throw new Error(
+			"The default scene needs visible geometry with nonzero size.",
+		);
+
+	// Authors can set extras.explode to a local [x, y, z] offset per part.
+	let group = scene;
+	while (group.children.length === 1 && !group.children[0].geometry)
+		group = group.children[0];
+	const origin = group.worldToLocal(center.clone());
+	const parts = group.children.map((part) => {
+		const rest = part.position.clone();
+		const bounds = new T.Box3().setFromObject(part);
+		const offset = new T.Vector3();
+		const vector = part.userData.explode;
+		if (
+			Array.isArray(vector) &&
+			vector.length === 3 &&
+			vector.every(Number.isFinite) &&
+			Math.max(...vector.map(Math.abs)) <= 32 * radius
+		)
+			offset.fromArray(vector);
+		else if (!bounds.isEmpty() && group.children.length > 1)
+			offset
+				.copy(group.worldToLocal(bounds.getCenter(new T.Vector3())))
+				.sub(origin);
+		return { part, rest, offset };
+	});
+	const pivot = new T.Group();
+	pivot.add(scene);
+	const half = new T.Vector3();
+	let spread;
+	function arrange(amount) {
+		if (amount === spread) return;
+		spread = amount;
+		for (const { part, rest, offset } of parts)
+			part.position.copy(rest).addScaledVector(offset, amount);
+		// Measure in the original coordinate system, then normalize to a unit sphere.
+		pivot.scale.setScalar(1);
+		pivot.position.setScalar(0);
+		pivot.updateMatrixWorld(true);
+		box.setFromObject(scene);
+		box.getSize(half).multiplyScalar(0.5);
+		const scale = 1 / half.length();
+		pivot.scale.setScalar(scale);
+		box.getCenter(pivot.position).multiplyScalar(-scale);
+		half.multiplyScalar(scale);
+	}
+	arrange(0);
+
+	const meshes = [];
+	scene.traverse((o) => {
+		if (o.isMesh) meshes.push(o);
+		if (o.isLight) o.visible = false;
+	});
+	if (!meshes.length)
+		throw new Error("Choose a GLB with a mesh in its default scene.");
+	const paintable = (mesh, material) =>
+		mesh.name.startsWith("Paint") || material.name === "Finish";
+	const paintAll = !meshes.some((mesh) =>
+		[mesh.material].flat().some((m) => paintable(mesh, m)),
+	);
+	// Clone only the editable surfaces. Painted and unpainted parts can share a material.
+	const variants = new Map();
+	const rims = new Map();
+	for (const mesh of meshes) {
+		function variant(material) {
+			const isRim = mesh.name.startsWith("Rim") || material.name === "Rim";
+			if (!isRim && !paintAll && !paintable(mesh, material)) return material;
+			const list = isRim ? rims : variants;
+			if (!list.has(material)) list.set(material, material.clone());
+			return list.get(material);
+		}
+		mesh.material = Array.isArray(mesh.material)
+			? mesh.material.map(variant)
+			: variant(mesh.material);
+	}
+
+	return {
+		pivot,
+		half,
+		arrange,
+		finish(settings) {
+			for (const [original, m] of rims) {
+				if (settings.rimColor) m.color.set(settings.rimColor);
+				else m.color.copy(original.color);
+			}
+			for (const [original, m] of variants) {
+				if (settings.tint) m.color.set(settings.color);
+				else m.color.copy(original.color);
+				if ("metalness" in m) {
+					m.metalness = settings.tint ? settings.metalness : original.metalness;
+					m.roughness = settings.tint ? settings.roughness : original.roughness;
+				}
+			}
+		},
+		dispose() {
+			pivot.removeFromParent();
+			release(scenes);
+		},
+	};
+}
+
+function floorShadow() {
+	const sheet = document.createElement("canvas");
+	sheet.width = sheet.height = 128;
+	const ctx = sheet.getContext("2d");
+	const fade = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+	fade.addColorStop(0, "rgba(0,0,0,.33)");
+	fade.addColorStop(0.52, "rgba(0,0,0,.12)");
+	fade.addColorStop(1, "rgba(0,0,0,0)");
+	ctx.fillStyle = fade;
+	ctx.fillRect(0, 0, 128, 128);
+	const shadow = new T.Mesh(
+		new T.PlaneGeometry(1, 1),
+		new T.MeshBasicMaterial({
+			map: new T.CanvasTexture(sheet),
+			transparent: true,
+			depthWrite: false,
+			toneMapped: false,
+		}),
+	);
+	shadow.rotation.x = -Math.PI / 2;
+	return shadow;
+}
+
+export function createViewer(canvas, { onChange, onError, onStats } = {}) {
+	const gl = canvas.getContext("webgl2", { antialias: true });
+	if (!gl) throw new Error("WebGL 2 is required for this viewer.");
+	const renderer = new T.WebGLRenderer({
+		canvas,
+		context: gl,
+		antialias: true,
+	});
+	renderer.toneMapping = T.ACESFilmicToneMapping;
+	const scene = new T.Scene();
+	const camera = new T.PerspectiveCamera(32);
+	const key = new T.DirectionalLight(0xfff5eb);
+	const rim = new T.DirectionalLight(0xe1eaff);
+	key.position.set(-4, 6, 5);
+	rim.position.set(3, 3, -4);
+	const shadow = floorShadow();
+	scene.add(key, rim, shadow);
+	scene.background = new T.Color();
+	let studio = environment(renderer);
+	scene.environment = studio.texture;
+
+	const settings = { ...DEFAULTS };
+	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	const events = new AbortController();
+	const { signal } = events;
+	let active,
+		generation = 0,
+		lost = false,
+		visible = true;
+	let request = 0,
+		spin = 0,
+		scroll = 0,
+		last = 0,
+		sample = 0,
+		frames = 0;
+
+	function draw() {
+		const w = canvas.clientWidth,
+			h = canvas.clientHeight;
+		if (!w || !h || !active || lost || gl.isContextLost()) return;
+		const dpr = Math.min(
+			devicePixelRatio,
+			2,
+			Math.sqrt(2000000 / (w * h)),
+			renderer.capabilities.maxTextureSize / Math.max(w, h),
+		);
+		const width = Math.max(1, Math.floor(w * dpr)),
+			height = Math.max(1, Math.floor(h * dpr));
+		if (canvas.width !== width || canvas.height !== height)
+			renderer.setSize(width, height, false);
+		scene.background.set(settings.background);
+		scene.environmentIntensity = settings.light * 0.88;
+		key.intensity = settings.light * 1.9;
+		rim.intensity = settings.light * 2.5;
+
+		const { x, y, z } = active.half;
+		shadow.position.y = -y - 0.004;
+		shadow.scale.set(Math.max(x * 3.3, 0.4), Math.max(z * 3.3, 0.4), 1);
+		const pitch = degToRad(settings.elevation);
+		const yaw = degToRad(settings.azimuth + spin + scroll);
+		// Fit the projected bounds for a full horizontal orbit, including portrait canvases.
+		const across = Math.hypot(x, z);
+		const rise = Math.min(
+			1,
+			y * Math.cos(pitch) + across * Math.abs(Math.sin(pitch)),
+		);
+		camera.aspect = w / h;
+		const span = Math.max(across / camera.aspect, rise, 0.15);
+		const distance = 1 + (span * 1.08) / Math.tan(degToRad(camera.fov / 2));
+		camera.position.setFromSphericalCoords(distance, Math.PI / 2 - pitch, yaw);
+		// The soft contact shadow extends beyond the model's unit sphere.
+		camera.near = Math.max(0.01, distance - 2);
+		camera.far = distance + 2;
+		camera.zoom = settings.zoom;
+		camera.lookAt(0, 0, 0);
+		camera.updateProjectionMatrix();
+		renderer.render(scene, camera);
+	}
+
+	function schedule() {
+		if (
+			active &&
+			!request &&
+			!signal.aborted &&
+			!lost &&
+			visible &&
+			!document.hidden
+		)
+			request = requestAnimationFrame(frame);
+	}
+
+	function frame(now) {
+		request = 0;
+		if (signal.aborted || !active || lost || !visible || document.hidden)
+			return;
+		const dt = Math.min((now - last) / 1000, 0.08);
+		if (now - last > 250) {
+			sample = now;
+			frames = 0;
+		}
+		last = now;
+		const spinning = settings.spin && !reduced.matches;
+		spin = spinning ? (spin + dt * 24) % 360 : 0;
+		let target = 0;
+		if (settings.scroll && !reduced.matches) {
+			const range = document.documentElement.scrollHeight - innerHeight;
+			if (range > 0) target = 180 * clamp(scrollY / range, 0, 1);
+			scroll = T.MathUtils.damp(scroll, target, 12, dt);
+		} else scroll = 0;
+		if (Math.abs(target - scroll) < 0.05) scroll = target;
+		try {
+			draw();
+		} catch (error) {
+			if (onError) onError(error);
+			else throw error;
+			return;
+		}
+		frames++;
+		if (onStats && now - sample >= 500) {
+			onStats({ fps: Math.round((1000 * frames) / (now - sample)) });
+			frames = 0;
+			sample = now;
+		}
+		if (spinning || scroll !== target) schedule();
+	}
+
+	function set(patch) {
+		if (signal.aborted) return;
+		// Pause on the visible frame. Explicit camera presets still win.
+		if (settings.spin && patch.spin === false && patch.azimuth === undefined)
+			settings.azimuth = wrapAngle(settings.azimuth + spin);
+		for (const [key, value] of Object.entries(patch)) {
+			if (key === "rimColor") {
+				if (value === null) delete settings.rimColor;
+				if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value))
+					settings.rimColor = value;
+				continue;
+			}
+			if (!Object.hasOwn(DEFAULTS, key)) continue;
+			if (Object.hasOwn(limits, key)) {
+				if (Number.isFinite(value))
+					settings[key] = clamp(value, ...limits[key]);
+			} else if (typeof DEFAULTS[key] === "boolean") {
+				if (typeof value === "boolean") settings[key] = value;
+			} else if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value))
+				settings[key] = value;
+		}
+		if (!settings.spin) spin = 0;
+		if ("explode" in patch) active?.arrange(settings.explode);
+		if (
+			"tint" in patch ||
+			"color" in patch ||
+			"metalness" in patch ||
+			"roughness" in patch ||
+			"rimColor" in patch
+		)
+			active?.finish(settings);
+		schedule();
+	}
+
+	function manual(patch) {
+		if (!active || lost) return;
+		if (settings.spin && patch.spin !== false) {
+			patch.spin = false;
+			patch.azimuth = (patch.azimuth ?? settings.azimuth) + spin;
+		}
+		if (patch.azimuth !== undefined) patch.azimuth = wrapAngle(patch.azimuth);
+		set(patch);
+		onChange?.(
+			Object.fromEntries(Object.keys(patch).map((key) => [key, settings[key]])),
+		);
+	}
+
+	const touchAction = canvas.style.touchAction;
+	canvas.style.touchAction = "pan-y pinch-zoom";
+	let drag;
+	canvas.addEventListener(
+		"pointerdown",
+		(e) => {
+			if (!active || e.button !== 0 || !e.isPrimary) return;
+			canvas.setPointerCapture(e.pointerId);
+			drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+		},
+		{ signal },
+	);
+	canvas.addEventListener(
+		"lostpointercapture",
+		() => {
+			drag = null;
+		},
+		{ signal },
+	);
+	canvas.addEventListener(
+		"pointermove",
+		(e) => {
+			if (!drag || drag.id !== e.pointerId) return;
+			const dx = e.clientX - drag.x,
+				dy = e.clientY - drag.y;
+			if (e.pointerType === "touch" && !drag.horizontal) {
+				if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+				drag.horizontal = true;
+			}
+			drag.x = e.clientX;
+			drag.y = e.clientY;
+			const factor =
+				180 / Math.max(180, Math.min(canvas.clientHeight, canvas.clientWidth));
+			manual({
+				azimuth: settings.azimuth - dx * factor,
+				elevation: settings.elevation + dy * factor,
+			});
+		},
+		{ signal },
+	);
+	canvas.addEventListener(
+		"wheel",
+		(e) => {
+			if (
+				!active ||
+				e.ctrlKey ||
+				settings.scroll ||
+				document.activeElement !== canvas
+			)
+				return;
+			e.preventDefault();
+			manual({ zoom: settings.zoom * Math.exp(-Math.sign(e.deltaY) * 0.08) });
+		},
+		{ passive: false, signal },
+	);
+	canvas.addEventListener(
+		"keydown",
+		(e) => {
+			if (e.ctrlKey || e.metaKey || e.altKey || !active) return;
+			const { azimuth, elevation, zoom } = settings;
+			const changes = {
+				ArrowLeft: { azimuth: azimuth - 5 },
+				ArrowRight: { azimuth: azimuth + 5 },
+				ArrowUp: { elevation: elevation + 5 },
+				ArrowDown: { elevation: elevation - 5 },
+				"+": { zoom: zoom + 0.1 },
+				"=": { zoom: zoom + 0.1 },
+				"-": { zoom: zoom - 0.1 },
+				Home: {
+					azimuth: DEFAULTS.azimuth,
+					elevation: DEFAULTS.elevation,
+					zoom: DEFAULTS.zoom,
+					spin: false,
+				},
+			};
+			if (!Object.hasOwn(changes, e.key)) return;
+			e.preventDefault();
+			manual(changes[e.key]);
+		},
+		{ signal },
+	);
+	canvas.addEventListener(
+		"webglcontextlost",
+		(e) => {
+			e.preventDefault();
+			lost = true;
+			// Discard GPU handles before Three creates a new context. Keep CPU-side images.
+			studio.dispose();
+			release([scene], false);
+		},
+		{ signal },
+	);
+	canvas.addEventListener(
+		"webglcontextrestored",
+		() => {
+			studio = environment(renderer);
+			scene.environment = studio.texture;
+			lost = false;
+			schedule();
+		},
+		{ signal },
+	);
+	reduced.addEventListener("change", schedule, { signal });
+	window.addEventListener(
+		"scroll",
+		() => {
+			if (settings.scroll) schedule();
+		},
+		{ passive: true, signal },
+	);
+	window.addEventListener("resize", schedule, { signal });
+	document.addEventListener("visibilitychange", schedule, { signal });
+	const size = new ResizeObserver(schedule);
+	size.observe(canvas);
+	const viewport = new IntersectionObserver(([entry]) => {
+		visible = entry.isIntersecting;
+		schedule();
+	});
+	viewport.observe(canvas);
+
+	return {
+		set,
+		get: () => ({ ...settings }),
+		async load(buffer) {
+			if (signal.aborted) throw new Error("Viewer has been disposed.");
+			const version = ++generation;
+			const stats = validateGLB(buffer);
+			const gltf = await decode(buffer);
+			const previous = active;
+			try {
+				if (signal.aborted || version !== generation)
+					throw new DOMException("Model load superseded.", "AbortError");
+				active = prepare(gltf);
+				scene.add(active.pivot);
+				previous?.pivot.removeFromParent();
+				set(settings);
+				draw();
+			} catch (error) {
+				if (active !== previous) active.pivot.removeFromParent();
+				release(gltf.scenes);
+				active = previous;
+				if (active) scene.add(active.pivot);
+				schedule();
+				throw error;
+			}
+			previous?.dispose();
+			return stats;
+		},
+		dispose() {
+			if (signal.aborted) return;
+			events.abort();
+			cancelAnimationFrame(request);
+			size.disconnect();
+			viewport.disconnect();
+			canvas.style.touchAction = touchAction;
+			active?.dispose();
+			active = null;
+			release([shadow]);
+			studio.dispose();
+			renderer.dispose();
+			if (!gl.isContextLost()) {
+				gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+				gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+			}
+		},
+	};
+}

@@ -34,6 +34,16 @@ for (const file of [
 	"fixtures/cube.glb",
 	"example/viewer.css",
 	"example/viewer.js",
+	"studio/catalog.mjs",
+	"studio/validate.mjs",
+	"studio/engine.mjs",
+	"studio/editor.mjs",
+	"studio/editor.css",
+	"studio/export.mjs",
+	"studio/player/index.html",
+	"studio/player/player.css",
+	"studio/player/player.mjs",
+	"studio/player/README.md",
 ])
 	copy(file);
 for (const file of ["three.core.js", "three.module.js"])
@@ -43,11 +53,12 @@ for (const file of [
 	"utils/BufferGeometryUtils.js",
 	"utils/SkeletonUtils.js",
 	"environments/RoomEnvironment.js",
+	"libs/fflate.module.js",
 ])
 	copy(`node_modules/three/examples/jsm/${file}`, `vendor/${file}`);
 copy("node_modules/gsap/dist/gsap.min.js", "vendor/gsap.min.js");
 
-for (const path of ["", "example/"]) {
+for (const path of ["", "example/", "studio/"]) {
 	const file = `${path}index.html`;
 	const html = readFileSync(resolve(root, file), "utf8");
 	writeFileSync(resolve(site, file), pageHTML(html, url, path));

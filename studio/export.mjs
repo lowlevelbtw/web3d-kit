@@ -1,0 +1,99 @@
+import { validateGLB } from "./validate.mjs";
+
+// Only ship the files that the player needs. No code from the editor goes in the ZIP.
+export const PLAYER_FILES = Object.freeze({
+	"index.html": "studio/player/index.html",
+	"player.css": "studio/player/player.css",
+	"player.mjs": "studio/player/player.mjs",
+	"README.md": "studio/player/README.md",
+	"engine.mjs": "studio/engine.mjs",
+	"validate.mjs": "studio/validate.mjs",
+	LICENSE: "LICENSE",
+	"THIRD_PARTY.md": "THIRD_PARTY.md",
+	"vendor/three.module.js": "vendor/three.module.js",
+	"vendor/three.core.js": "vendor/three.core.js",
+	"vendor/loaders/GLTFLoader.js": "vendor/loaders/GLTFLoader.js",
+	"vendor/utils/BufferGeometryUtils.js": "vendor/utils/BufferGeometryUtils.js",
+	"vendor/utils/SkeletonUtils.js": "vendor/utils/SkeletonUtils.js",
+	"vendor/environments/RoomEnvironment.js":
+		"vendor/environments/RoomEnvironment.js",
+});
+
+function serializeSettings(settings, defaults) {
+	const clean = {};
+	for (const [key, fallback] of Object.entries(defaults)) {
+		const value = settings[key] ?? fallback;
+		if (
+			typeof value !== typeof fallback ||
+			(typeof value === "number" && !Number.isFinite(value)) ||
+			(typeof value === "string" && !/^#[0-9a-f]{6}$/i.test(value))
+		) {
+			throw new Error("Invalid viewer settings. Reset the view and try again.");
+		}
+		clean[key] = value;
+	}
+	return JSON.stringify(clean, null, 2);
+}
+
+function escapeTitle(title) {
+	// Only substitute text nodes, never file paths, attributes or JavaScript.
+	const text = String(title ?? "").trim() || "3D model";
+	return Array.from(text)
+		.slice(0, 96)
+		.join("")
+		.replaceAll("&", "&amp;")
+		.replaceAll("<", "&lt;")
+		.replaceAll(">", "&gt;");
+}
+
+async function readFile(path) {
+	const url = new URL(`../${path}`, import.meta.url);
+	const response = await fetch(url, { redirect: "error" });
+	if (!response.ok) throw new Error(`Could not load ${path} for export.`);
+	const text = await response.text();
+	// Static hosts can return their home page for missing assets with HTTP 200.
+	const valid =
+		path === PLAYER_FILES["index.html"]
+			? text.includes("<title>Web3D model · Interactive 3D</title>")
+			: text.trim() && !/^\s*<(?:!doctype|html)/i.test(text);
+	if (!valid) throw new Error(`Invalid export file: ${path}`);
+	return text;
+}
+
+export async function downloadSite(buffer, settings, title) {
+	validateGLB(buffer);
+	const { DEFAULTS } = await import("./engine.mjs");
+	const json = serializeSettings(settings, DEFAULTS);
+	const { strToU8, zipSync } = await import(
+		"three/addons/libs/fflate.module.js"
+	);
+	const files = {
+		"model.glb": [new Uint8Array(buffer), { level: 0 }],
+		"settings.json": strToU8(json),
+	};
+	await Promise.all(
+		Object.entries(PLAYER_FILES).map(async ([key, path]) => {
+			const text = await readFile(path);
+			files[key] = strToU8(
+				key === "index.html"
+					? text.replaceAll("Web3D model", () => escapeTitle(title))
+					: text,
+			);
+		}),
+	);
+	const archive = new Blob([zipSync(files, { level: 1 })], {
+		type: "application/zip",
+	});
+	const link = document.createElement("a");
+	const url = URL.createObjectURL(archive);
+	link.href = url;
+	link.download = "Web3D-site.zip";
+	document.body.append(link);
+	try {
+		link.click();
+	} finally {
+		link.remove();
+		// WebKit starts reading the Blob after click returns.
+		setTimeout(() => URL.revokeObjectURL(url), 60_000);
+	}
+}

@@ -42,12 +42,21 @@ Keep those binaries out of release archives.
   dedication excludes site previews, logos and page text. The catalogue
   contains no copies of those assets.
 
-## Three.js license
+## Studio exports
+
+Studio uses [fflate 0.8.3](https://github.com/101arrowz/fflate/blob/v0.8.3/LICENSE)
+from the Three.js examples to create ZIP archives. Copyright (c) 2026 Arjun Barrett.
+The MIT permission and disclaimer below apply to fflate as well as Three.js.
+Studio, the gallery and the exported site do not use GSAP. Assets you import
+retain their own rights. Include their original notices before distribution.
+
+## Three.js and fflate licenses
 
 ```text
 The MIT License
 
 Copyright © 2010-2026 three.js authors
+Copyright (c) 2026 Arjun Barrett (fflate)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

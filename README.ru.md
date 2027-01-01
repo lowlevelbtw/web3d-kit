@@ -1,10 +1,18 @@
-# Web3D Starter
+# Web3D Kit · Web3D Starter
+
+**Соберите интерактивную страницу из модели Blender.** Перетащите автономный GLB в Studio, настройте освещение, цвет и движение камеры. Скачайте готовый сайт с собственным просмотрщиком. Модель обрабатывается локально в браузере.
+
+[Инструкция по Studio](docs/studio.ru.md) · [Открыть Studio после запуска](http://127.0.0.1:4173/web3d-starter/studio/)
+
+![Интерфейс Studio с настройками освещения, материалов и движения камеры](docs/media/studio.webp)
+
+[Мобильная версия](docs/media/studio-mobile.webp)
 
 [Открыть демо](https://mkostoev10-hue.github.io/web3d-kit/) · [Пример с GLB](https://mkostoev10-hue.github.io/web3d-kit/example/) · [Примеры кода](docs/recipes.md)
 
 [English](README.md) · [Руководство разработчика](docs/guide.md) · [Как внести вклад](CONTRIBUTING.md)
 
-Стартовый проект для интерактивных 3D-сайтов на **Three.js, GSAP и обычном JavaScript**. Начните с куба из Blender и ползунка или возьмите готовый конфигуратор камеры со сменой материалов и разборкой объектива при прокрутке.
+Ссылки на демо выше ведут к опубликованной версии. Новые функции доступны в локальной сборке. Studio и экспортированный сайт используют Three.js и обычный JavaScript. В первом примере с камерой анимацией объектива управляет GSAP.
 
 [![Проверки на Windows и Ubuntu](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml)
 [![Код под MIT](https://img.shields.io/badge/code-MIT-242424)](LICENSE)

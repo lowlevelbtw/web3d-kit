@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#181817"><title>Web3D Starter</title><path d="M16 0 30 8 16 16 2 8Z"/><path d="M2 10 15 17.5V32L2 24.5Z"/><path fill="#fa4b18" d="M17 17.5 30 10V24.5L17 32Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#122345">
+ <title>Web3D Kit</title>
+ <linearGradient id="blue" x2=".6" y2="1"><stop stop-color="#78caff"/><stop offset="1" stop-color="#095de2"/></linearGradient>
+ <path fill="url(#blue)" d="M3 8Q2 7 5 6L14 1Q16 0 18 1L28 6Q31 7 29 8L16 15Z"/>
+ <path d="M2 10 15 17V31L4 25Q2 24 2 21Z"/>
+ <path fill="#236adc" d="M17 17 30 10V21Q30 24 28 25L17 31Z"/>
+</svg>

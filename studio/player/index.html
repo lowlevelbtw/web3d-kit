@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Web3D model · Interactive 3D</title>
+  <meta name="description" content="Inspect this 3D model from every angle. Drag to orbit, or use the keyboard to rotate and zoom.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./player.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+  <script type="module" src="./player.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 dir="auto">Web3D model</h1>
+      <p id="hint" hidden>Drag to rotate</p>
+    </header>
+    <div class="stage">
+      <canvas tabindex="0" inert role="img" aria-label="3D model. Drag or use arrow keys to orbit. Press plus or minus to zoom and Home to reset."></canvas>
+      <div class="message">
+        <p id="status" role="status">Loading model…</p>
+        <button type="button" id="retry" hidden>Try again</button>
+        <noscript>Enable JavaScript and open this folder through a web server.</noscript>
+      </div>
+    </div>
+    <fieldset aria-label="View controls" disabled>
+      <button type="button" id="spin" aria-label="Start rotation" title="Start rotation">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="start" d="m8 5 11 7-11 7z"/>
+          <path class="stop" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+        </svg>
+      </button>
+      <div class="rotation">
+        <label for="angle">Rotation</label>
+        <input id="angle" aria-label="Rotation" type="range" min="-180" max="180" step="1" value="0">
+        <span id="degrees" aria-hidden="true">0°</span>
+      </div>
+      <div class="tools">
+        <button type="button" id="out" aria-label="Zoom out" title="Zoom out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <button type="button" id="in" aria-label="Zoom in" title="Zoom in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+        <button type="button" id="reset" aria-label="Reset view" title="Reset view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg>
+        </button>
+      </div>
+    </fieldset>
+  </main>
+</body>
+</html>

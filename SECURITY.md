@@ -1,10 +1,10 @@
 # Security policy
 
-Security fixes target the default branch and the latest stable release once one is published.
+Security fixes target the default branch and the latest stable release.
 
 ## Report a vulnerability
 
-Use **Security → Report a vulnerability** on the GitHub repository if private reporting is enabled. If the control is unavailable, ask the maintainer for a private channel in a new issue titled “Private contact requested”. Include no technical detail in that issue. Do not post exploit details, tokens, user data, private assets or raw logs publicly.
+Use [Report a vulnerability](https://github.com/mkostoev10-hue/web3d-kit/security/advisories/new) to contact the maintainer privately. If the control is unavailable, ask the maintainer for a private channel in a new issue titled “Private contact requested”. Include no technical detail in that issue. Do not post exploit details, tokens, user data, private assets or raw logs publicly.
 
 Privately include the version or commit, affected environment, expected and observed behavior, impact and a minimal reproduction with synthetic data. Replace credentials with placeholders. If a secret was exposed, notify its owner promptly so they can rotate it.
 

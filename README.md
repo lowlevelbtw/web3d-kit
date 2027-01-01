@@ -1,9 +1,12 @@
 # Web3D Starter
 
+[Live demo](https://mkostoev10-hue.github.io/web3d-kit/) · [Minimal GLB viewer](https://mkostoev10-hue.github.io/web3d-kit/example/) · [Code examples](docs/recipes.md)
+
 [Русская версия](README.ru.md) · [Build your own scene](docs/guide.md) · [Contributing](CONTRIBUTING.md)
 
 Build interactive product pages with **Three.js, GSAP and plain JavaScript**. Start with a Blender cube and a slider, or adapt a working 3D camera configurator with material choices and a scroll-driven exploded view.
 
+[![Windows and Ubuntu checks](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml)
 [![MIT for project code](https://img.shields.io/badge/code-MIT-242424)](LICENSE)
 [![Node.js 22 or newer](https://img.shields.io/badge/Node.js-22%2B-35774a)](package.json)
 [![Playwright browser suite](https://img.shields.io/badge/tests-Playwright-385997)](playwright.config.js)
@@ -12,9 +15,11 @@ Build interactive product pages with **Three.js, GSAP and plain JavaScript**. St
 
 ## Run locally
 
-Install [Node.js](https://nodejs.org/) 22 or newer with npm. Open a terminal in a clone or extracted source archive.
+Install [Node.js](https://nodejs.org/) 22 or newer with npm. If you already downloaded the source, open its folder and start at `npm ci`.
 
 ```sh
+git clone https://github.com/mkostoev10-hue/web3d-kit.git
+cd web3d-kit
 npm ci
 npm run dev
 ```
@@ -73,6 +78,8 @@ CI=true LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a npm run check
 `npm run check` runs Biome, builds the site, tests canonical URL handling and starts Playwright on a separate port. `npm test` alone needs an existing build. Tests cover WebGL pixels, the model viewer, keyboard controls, browser errors, a touch viewport and fallback rendering. Mobile coverage is emulated.
 
 ## Project
+
+[Contributors](CONTRIBUTORS.md) · [Releases](https://github.com/mkostoev10-hue/web3d-kit/releases)
 
 [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 

@@ -1,9 +1,12 @@
 # Web3D Starter
 
+[Открыть демо](https://mkostoev10-hue.github.io/web3d-kit/) · [Пример с GLB](https://mkostoev10-hue.github.io/web3d-kit/example/) · [Примеры кода](docs/recipes.md)
+
 [English](README.md) · [Руководство разработчика](docs/guide.md) · [Как внести вклад](CONTRIBUTING.md)
 
 Стартовый проект для интерактивных 3D-сайтов на **Three.js, GSAP и обычном JavaScript**. Начните с куба из Blender и ползунка или возьмите готовый конфигуратор камеры со сменой материалов и разборкой объектива при прокрутке.
 
+[![Проверки на Windows и Ubuntu](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml)
 [![Код под MIT](https://img.shields.io/badge/code-MIT-242424)](LICENSE)
 [![Node.js от 22](https://img.shields.io/badge/Node.js-22%2B-35774a)](package.json)
 [![Тесты Playwright](https://img.shields.io/badge/tests-Playwright-385997)](playwright.config.js)
@@ -12,9 +15,11 @@
 
 ## Быстрый запуск
 
-Установите [Node.js](https://nodejs.org/) версии 22 или новее вместе с npm. Откройте терминал в папке клонированного репозитория или распакованного архива.
+Установите [Node.js](https://nodejs.org/) версии 22 или новее вместе с npm. Если исходники уже скачаны, откройте их папку в терминале и начните с `npm ci`.
 
 ```sh
+git clone https://github.com/mkostoev10-hue/web3d-kit.git
+cd web3d-kit
 npm ci
 npm run dev
 ```
@@ -73,6 +78,8 @@ CI=true LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a npm run check
 `npm run check` запускает Biome, сборку, тесты канонических адресов и Playwright на отдельном порту. Для самостоятельного запуска `npm test` нужна готовая сборка. Проверяются пиксели WebGL, просмотрщик, клавиатура, ошибки браузера, сенсорное управление в эмуляции и режим без WebGL.
 
 ## Проект
+
+[Разработчики](CONTRIBUTORS.md) · [Релизы](https://github.com/mkostoev10-hue/web3d-kit/releases)
 
 [Изменения](CHANGELOG.md) · [Планы](ROADMAP.md) · [Безопасность](SECURITY.md) · [Правила общения](CODE_OF_CONDUCT.md)
 

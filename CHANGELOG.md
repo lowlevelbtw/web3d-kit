@@ -1,11 +1,12 @@
 # Changelog
 
-## 1.0.0 · Unreleased
+## [1.0.0](https://github.com/mkostoev10-hue/web3d-kit/releases/tag/v1.0.0) · 2027-01-01
 
-Initial release candidate for local review.
+First stable release of Web3D Starter. Try the [camera demo](https://mkostoev10-hue.github.io/web3d-kit/) or the [minimal viewer](https://mkostoev10-hue.github.io/web3d-kit/example/).
 
 ### Added
 
+- Two [viewer examples](docs/recipes.md) for lighting and preset camera angles.
 - A real-time film camera with three finishes, an orbit camera, scroll-linked lens assembly and a still-image fallback.
 - A small Blender GLB viewer and a reproducible camera mesh generator.
 - A static Pages build, English and Russian quick starts, an asset guide and contributor templates.

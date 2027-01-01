@@ -2,13 +2,13 @@
 
 **Соберите интерактивную страницу из модели Blender.** Перетащите автономный GLB в Studio, настройте освещение, цвет и движение камеры. Скачайте готовый сайт с собственным просмотрщиком. Модель обрабатывается локально в браузере.
 
-[Инструкция по Studio](docs/studio.ru.md) · [Открыть Studio после запуска](http://127.0.0.1:4173/web3d-starter/studio/)
+[Инструкция по Studio](docs/studio.ru.md) · [Открыть Studio](https://mkostoev10-hue.github.io/web3d-kit/studio/)
 
 ![Интерфейс Studio с настройками освещения, материалов и движения камеры](docs/media/studio.webp)
 
 [Мобильная версия](docs/media/studio-mobile.webp)
 
-**Выберите модель.** Откройте [локальную галерею](http://127.0.0.1:4173/web3d-starter/gallery/), смените цвет дисков купе или разберите часы на слои. Скачайте исходный GLB или откройте модель в Studio для настройки. [Описание шести примеров](docs/gallery.md).
+**Выберите модель.** Откройте [галерею](https://mkostoev10-hue.github.io/web3d-kit/gallery/), смените цвет дисков купе или разберите часы на слои. Скачайте исходный GLB или откройте модель в Studio для настройки. [Описание шести примеров](docs/gallery.md).
 
 ![Модель телефона Axis в галерее и кнопки смены ракурса](docs/media/gallery.webp)
 
@@ -16,7 +16,7 @@
 
 [English](README.md) · [Руководство разработчика](docs/guide.md) · [Как внести вклад](CONTRIBUTING.md)
 
-Ссылки на демо выше ведут к опубликованной версии. Новые функции доступны в локальной сборке. Studio и экспортированный сайт используют Three.js и обычный JavaScript. В первом примере с камерой анимацией объектива управляет GSAP.
+Studio и экспортированный сайт используют Three.js и обычный JavaScript. В первом примере с камерой анимацией объектива управляет GSAP.
 
 [![Проверки на Windows и Ubuntu](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml)
 [![Код под MIT](https://img.shields.io/badge/code-MIT-242424)](LICENSE)

@@ -2,13 +2,13 @@
 
 **Build a product page from a Blender model.** Drop a self-contained GLB into Studio, set the lighting, choose a finish and tune the camera. Export a static site with its own interactive viewer. The model stays in your browser until you choose to share the files.
 
-[Studio quick start](docs/studio.md) · [Open local Studio after setup](http://127.0.0.1:4173/web3d-starter/studio/)
+[Studio quick start](docs/studio.md) · [Open Studio](https://mkostoev10-hue.github.io/web3d-kit/studio/)
 
 ![Studio with the real-time camera preview and controls for light, materials and motion](docs/media/studio.webp)
 
 [Phone layout](docs/media/studio-mobile.webp)
 
-**Choose a starting model.** Open the [local gallery](http://127.0.0.1:4173/web3d-starter/gallery/), change the wheels on the coupe or separate the watch layers. Download the original GLB or take the preset into Studio for editing. [Explore the six templates](docs/gallery.md).
+**Choose a starting model.** Open the [gallery](https://mkostoev10-hue.github.io/web3d-kit/gallery/), change the wheels on the coupe or separate the watch layers. Download the original GLB or take the preset into Studio for editing. [Explore the six templates](docs/gallery.md).
 
 ![Gallery with the Axis phone and controls for the front and rear views](docs/media/gallery.webp)
 
@@ -16,7 +16,7 @@
 
 [Русская версия](README.ru.md) · [Build your own scene](docs/guide.md) · [Contributing](CONTRIBUTING.md)
 
-The live links above show the last published version. To use the new tools, run this checkout locally. Studio and its downloaded player use Three.js and plain JavaScript. The original camera demo uses GSAP for its scroll-driven exploded view.
+Studio and its downloaded player use Three.js and plain JavaScript. The original camera demo uses GSAP for its scroll-driven exploded view.
 
 [![Windows and Ubuntu checks](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mkostoev10-hue/web3d-kit/actions/workflows/checks.yml)
 [![MIT for project code](https://img.shields.io/badge/code-MIT-242424)](LICENSE)

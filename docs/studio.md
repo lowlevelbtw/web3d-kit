@@ -6,7 +6,7 @@ Studio turns one self-contained 3D model into an interactive static page. You ca
 
 ## First export
 
-1. With Node.js 22+ and npm, run `npm ci` once in the project folder, then `npm run dev`. Open [Studio](http://127.0.0.1:4173/web3d-starter/studio/) in a WebGL 2 browser.
+1. Open [Studio](https://mkostoev10-hue.github.io/web3d-kit/studio/) in a WebGL 2 browser.
 2. Keep the camera or choose **Import GLB** and select `fixtures/cube.glb`. You can also drop a single `.glb` onto Studio.
 3. Give the page a **Site title**. Pick a background, adjust **Intensity** and change **Roughness**. Drag the model to see highlights shift. Switch **Tint** off to restore the original materials.
 4. Select **Mobile preview** to check the crop in a narrow frame. Adjust **Zoom** if the subject clips. Switch back with **Fit preview**. Test on a physical phone separately.

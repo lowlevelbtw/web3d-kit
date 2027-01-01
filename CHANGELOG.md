@@ -1,17 +1,17 @@
 # Changelog
 
-## 1.3.0 · Local build
+## [1.3.0](https://github.com/mkostoev10-hue/web3d-kit/releases/tag/v1.3.0) · 2027-01-01
 
 - Create projects offline from the [CLI](packages/create-web3d-kit/README.md). Inspect GLB budgets and [compact models](docs/optimization.md) without overwriting the source.
 - Export selected meshes from [Blender](integrations/blender/README.md), embed a Studio ZIP in [React](integrations/react/README.md) and test it in [Next.js](integrations/next/README.md).
 - Show live frame rate on wide Studio screens during automatic rotation. Keep generated Next.js files out of source checks.
 
-## 1.2.0 · Local build
+### 1.2.0 · Included in 1.3.0
 
 - Added [six product scenes](docs/gallery.md) including a layered watch, car paint and wheel finishes, architecture views, sneaker materials, a headphone turntable and a scroll-driven phone.
 - Added local GLB downloads, links into Studio and previews without WebGL. Rebuild the original meshes with `node scripts/design-a.mjs` and `node scripts/design-b.mjs`.
 
-## 1.1.0 · Local build
+### 1.1.0 · Included in 1.3.0
 
 - Added a [GLB editor](docs/studio.md) with drag and drop, lighting and material controls, camera motion, mobile preview and a standalone ZIP export.
 - Added a shared Three.js viewer, GLB validation, resource limits and tests that open the exported site in a separate server.
